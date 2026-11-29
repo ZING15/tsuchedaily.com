@@ -21,6 +21,9 @@ COMMON = [
      '<a class="lang-toggle" href="index.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh" aria-label="切換成中文">中</a>'),
     ('aria-label="切換深色／淺色模式"', 'aria-label="Toggle dark / light mode"'),
     ('aria-label="黃子哲 Huang Tsu-Che"', 'aria-label="Tsu-Che Huang"'),
+    # 英文版改用 Noto Sans；Noto Sans TC 留作中文字元的備援
+    ('family=Noto+Sans+TC:wght@400;500;700', 'family=Noto+Sans:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700'),
+    ('--sans: "Noto Sans TC",', '--sans: "Noto Sans", "Noto Sans TC",'),
 ]
 
 INDEX = COMMON + [
@@ -35,10 +38,12 @@ INDEX = COMMON + [
     ('Product Manager · 醫療軟體', 'Product Manager · Healthcare Software'),
     ('<h1>我從使用者沒說出口的問題出發，做出產品，再用他們的回饋修正。</h1>', "<h1>I start from the problems users don't say out loud, build the product, and refine it with their feedback.</h1>"),
     ('<li>4 年 UI/UX 與前端經驗</li>', '<li>4 years in UI/UX & front-end</li>'),
-    ('<li>醫師訪談與試用迭代</li>', '<li>Physician interviews & pilot iterations</li>'),
-    ('<li>AI 應用開發</li>', '<li>AI application development</li>'),
-    ('Download CV（待補）', 'Download CV (coming soon)'),
-    ('>看案例</a>', '>View Work</a>'),
+    ('<li>生成式 AI 與 LLM 應用</li>', '<li>Generative AI & LLM Integration</li>'),
+    ('<li>需求訪談與跨領域轉譯</li>', '<li>Stakeholder Interviews & Communication</li>'),
+    ('<li>POC 概念驗證與可行性評估</li>', '<li>Proof of Concept & Feasibility Analysis</li>'),
+    ('href="assets/黃子哲_CV.pdf" target="_blank" rel="noopener" download>', 'href="assets/Jerry Huang_CV.pdf" target="_blank" rel="noopener" download>'),
+    ('>聯絡我</a>', '>Contact Me</a>'),
+    ('download>下載CV</a>', 'download>Download CV</a>'),
     # Section titles
     ('<h2>專案經驗</h2><p>Showcase</p>', '<h2>Showcase</h2><p>Selected Work</p>'),
     ('<h2>工作經歷</h2><p>Work Experience</p>', '<h2>Work Experience</h2><p>Career</p>'),
@@ -49,8 +54,8 @@ INDEX = COMMON + [
     ('關鍵成果<span>Key Outcomes</span>', 'Key Outcomes'),
     ('要解決的問題<span>Problem</span>', 'Problem'),
     # Quotes
-    ('把模糊的需求，拆成<mark>能被驗證的決定</mark>', 'Turning ambiguous needs into <mark>decisions that can be validated</mark>'),
-    ('在檔期的壓力下，讓活動訊息<mark>一眼看懂、一點就到</mark>', 'Under campaign deadlines, making every message <mark>clear at a glance and one click away</mark>'),
+    ('將模糊的需求，收斂成<mark>具體的決定</mark>', 'Turning ambiguous needs into <mark>concrete decisions</mark>'),
+    ('從 0 到 100，<mark>將設計想法落實</mark>', 'From 0 to 100, <mark>turning design ideas into reality</mark>'),
     ('把天馬行空的想像，<mark>收斂在方圓之中</mark>', 'Shaping bold ideas <mark>within clear constraints</mark>'),
     # Meowho
     ('alt="Meowho喵戶封面：貓在找準備好的你，掃描房間 3D 試養，讓貓先住進你家"', 'alt="Meowho cover: cats are looking for someone who is ready. Scan your room for a 3D trial adoption."'),
@@ -163,9 +168,9 @@ INDEX = COMMON + [
     ('alt="《動作分析》立體書封"', 'alt="3D mockup of the Movement Analysis book cover"'),
     ('《動作分析》封面設計', 'Book Cover: Movement Analysis'),
     # Camping
-    ('從一頂帳篷出發，把興趣<mark>經營成合作與社群</mark>', 'From a single tent, turning a hobby into <mark>brand partnerships and a community</mark>'),
+    ('把露營興趣，經營成<mark>內容、合作與社群</mark>', 'Turning a camping hobby into <mark>content, partnerships, and community</mark>'),
     ('alt="子哲日子 YouTube 頻道首頁"', 'alt="Tsuche Daily YouTube channel home page"'),
-    ('<h3>子哲日子：把露營興趣，經營成內容、合作與社群</h3>', '<h3>Tsuche Daily: Turning a Camping Hobby into Content, Partnerships, and Community</h3>'),
+    ('<h3>子哲日子：好好紀錄自己生活！</h3>', '<h3>Tsuche Daily: Documenting Life, One Day at a Time</h3>'),
     ('<p>2023 年 11 月，想在工作之餘多親近自然，也想培養一個能長久經營的興趣，於是開始露營。因為很喜歡日本的沉浸式露營影片，我也開始把自己的露營生活記錄下來。</p>',
      '<p>In November 2023, I took up camping to spend more time in nature outside of work and to build a hobby I could sustain long term. Inspired by Japanese immersive camping videos, I began documenting my own camping life.</p>'),
     ('<p>後來我主動聯繫喜歡的品牌爭取合作，從撰寫合作信、構思腳本到實際拍攝都一手包辦，陸續完成了多項產品合作。之後也開始揪人一起露營，從兩個人的嗜好，慢慢變成 10 人、20 人的團露。</p>',
@@ -227,21 +232,24 @@ INDEX = COMMON + [
     ('廣告優化師<span>Ads Optimizer</span>', 'Ads Optimizer'),
     ('<li>投放蝦皮關鍵字與關聯廣告，商品 ROI 達 10% 以上</li>', '<li>Managed Shopee keyword and related-product ads, achieving 10%+ product ROI</li>'),
     ('<li>改用圖表呈現客戶週報、月報，讓客戶更容易讀懂成長率與投報率</li>', '<li>Redesigned weekly and monthly client reports with charts, making growth and ROI easier to understand</li>'),
-    ('<h3>學歷與進修</h3>', '<h3>Education & Training</h3>'),
-    ('<h5>緯育 TibaMe｜商務AI應用開發人才養成班</h5>', '<h5>TibaMe | Business AI Application Development Program</h5>'),
-    ('<h5>緯育 TibaMe｜前端工程師專業技術養成班</h5>', '<h5>TibaMe | Front-End Engineering Professional Program</h5>'),
+    ('<h2>學歷與證照</h2><p>Education & Certifications</p>', '<h2>Education & Certifications</h2><p>Learning & Credentials</p>'),
+    ('<strong>緯育 TibaMe｜商務AI應用開發人才養成班</strong>', '<strong>TibaMe | Business AI Application Development Program</strong>'),
+    ('<strong>緯育 TibaMe｜前端工程師專業技術養成班</strong>', '<strong>TibaMe | Front-End Engineering Professional Program</strong>'),
     ('>結業證書 <span', '>Certificate <span'),
-    ('<h5>國立臺北教育大學｜社會與區域發展學系</h5>', '<h5>National Taipei University of Education | B.A., Social and Regional Development</h5>'),
+    ('<strong>NVIDIA｜Building RAG Agents with LLMs</strong>', '<strong>NVIDIA | Building RAG Agents with LLMs</strong>'),
+    ('<strong>經濟部 iPAS｜AI 應用規劃師（初級）</strong>', '<strong>iPAS, Ministry of Economic Affairs | AI Application Planner (Entry Level)</strong>'),
+    ('<strong>國立臺北教育大學｜社會與區域發展學系</strong>', '<strong>National Taipei University of Education | B.A., Social and Regional Development</strong>'),
     # About
     ('<p>我當了四年設計師，大部分時間在做「交付」這一段：拿到需求、做出畫面、交給工程師。</p>', '<p>I spent four years as a designer, mostly on the delivery side: taking requirements, designing screens, and handing them off to engineers.</p>'),
     ('<p>AI 讓執行和撰寫都變快了，但有兩件事還是需要人：看見使用者真實的處境，以及為結果負責。我在醫療專案裡兩件事都碰到了。AI 把 DOI 設成必填時，是我從訪談知道醫師的筆記其實很雜；訪談中醫師也說過，出事時 AI 的結果不能拿來當依據。所以我想走到更前面，從定義問題開始，一路負責到產品有沒有真的解決問題。</p>',
      "<p>AI has made execution and writing faster, but two things still need people: seeing users' real situations, and taking responsibility for outcomes. I ran into both in my healthcare project. When the AI made DOI a required field, my interviews had already shown me how messy physicians' notes really are, and physicians told me that when something goes wrong, AI output can't be used as justification. That's why I want to move upstream: starting from defining the problem and owning it all the way to whether the product actually solves it.</p>"),
     ('<p>使用者訪談、問卷分析、Persona、需求規格、優先排序、專案時程、成功指標設計</p>', '<p>User interviews, survey analysis, personas, requirements specs, prioritization, project timelines, success metrics</p>'),
     ('<p>Figma、Design System、Prototype、介面設計、視覺與影像</p>', '<p>Figma, design systems, prototyping, interface design, visual & video</p>'),
-    ('<p>HTML、CSS、JavaScript、FastAPI、Azure OpenAI、與 AI agent 協作開發</p>', '<p>HTML, CSS, JavaScript, FastAPI, Azure OpenAI, building with AI agents</p>'),
+    ('<p>HTML、CSS、JavaScript、Python、FastAPI、Docker、Supabase、Azure、Vercel</p>', '<p>HTML, CSS, JavaScript, Python, FastAPI, Docker, Supabase, Azure, Vercel</p>'),
+    ('<p>LangChain、RAG、AI Agent、MCP、Gemini／Azure OpenAI、Azure AI 語音與 NLP、Claude Code、Spec-Driven Development</p>', '<p>LangChain, RAG, AI agents, MCP, Gemini / Azure OpenAI, Azure AI Speech & Language, Claude Code, spec-driven development</p>'),
     # Contact
     ('rel="noopener">黃子哲 Huang Tsu-Che <span', 'rel="noopener">Tsu-Che Huang <span'),
-    ('<div><dt>CV</dt><dd>待補</dd></div>', '<div><dt>CV</dt><dd>Coming soon</dd></div>'),
+    ('<a href="assets/黃子哲_CV.pdf" target="_blank" rel="noopener">黃子哲_CV.pdf <span', '<a href="assets/Jerry Huang_CV.pdf" target="_blank" rel="noopener">Jerry Huang_CV.pdf <span'),
     # Dialogs & scripts
     ('aria-label="關閉"', 'aria-label="Close"'),
     ('載入中…', 'Loading…'),
