@@ -27,8 +27,7 @@ COMMON = [
 ]
 
 INDEX = COMMON + [
-    ('<footer>黃子哲 Huang Tsu-Che · 新手家醫看診助手為課程練習專案，使用假資料與政府開放資料，非臨床建議。</footer>',
-     '<footer>Tsu-Che Huang · The Family Medicine Assistant is a course practice project built on mock data and government open data; it does not provide clinical advice.</footer>'),
+    ('<footer>© 2026 黃子哲 Huang Tsu-Che. All rights reserved.</footer>', '<footer>© 2026 Tsu-Che Huang. All rights reserved.</footer>'),
     ('<script>try{if(localStorage.getItem("lang")==="en"&&!location.search.includes("lang=zh"))location.replace("index-en.html"+location.hash)}catch(e){}</script>\n', ''),
     ('<title>黃子哲 Huang Tsu-Che</title>', '<title>Tsu-Che Huang | Product Manager Portfolio</title>'),
     ('aria-label="主要導覽"', 'aria-label="Main navigation"'),
@@ -58,7 +57,7 @@ INDEX = COMMON + [
     ('從 0 到 100，<mark>將設計想法落實</mark>', 'From 0 to 100, <mark>turning design ideas into reality</mark>'),
     ('把天馬行空的想像，<mark>收斂在方圓之中</mark>', 'Shaping bold ideas <mark>within clear constraints</mark>'),
     # Meowho
-    ('alt="Meowho喵戶封面：貓在找準備好的你，掃描房間 3D 試養，讓貓先住進你家"', 'alt="Meowho cover: cats are looking for someone who is ready. Scan your room for a 3D trial adoption."'),
+    ('aria-label="Meowho喵戶：首頁的桌機與手機畫面"', 'aria-label="Meowho home page on desktop and mobile"'),
     ('<h3>Meowho喵戶：掃描房間 3D 試養，讓貓先住進你家</h3>', '<h3>Meowho: A 3D Trial Adoption That Lets the Cat Move In Before You Commit</h3>'),
     ('#AI 團體專題', '#AI Team Project'), ('#組長', '#Team Lead'),
     ('<li>流浪貓從中途到新家的領養平台，用 AI 和 3D 讓想養貓的人在帶貓回家前，先確認自己準備好了。</li>', "<li>An adoption platform that follows stray cats from foster care to a new home, using AI and 3D so prospective adopters can confirm they're ready before bringing a cat home.</li>"),
@@ -69,7 +68,7 @@ INDEX = COMMON + [
     ('<li>正式網站已上線（meowho.vercel.app）。中途可以用一段話建檔、用一張照片產生 3D 貓；領養人拍一支居家影片就能把房間轉成 3D，讓貓先住進來試養，最後產出試養報告。</li>', '<li>Live in production (meowho.vercel.app). Foster caregivers create a profile from a short voice note and generate a 3D cat from a single photo; adopters turn a home video into a 3D room, run a trial adoption, and receive a trial report.</li>'),
     ('<li>技術：Next.js、Supabase pgvector 語意搜尋、Azure OpenAI，以及 Gaussian Splatting 影片轉 3D 房間。</li>', '<li>Tech: Next.js, Supabase pgvector semantic search, Azure OpenAI, and Gaussian Splatting for video-to-3D room reconstruction.</li>'),
     # Family medicine
-    ('alt="新手家醫看診助手：學習庫畫面"', 'alt="Family Medicine Assistant: learning library screen"'),
+    ('aria-label="新手家醫看診助手：學習庫的桌機與手機畫面"', 'aria-label="Family Medicine Assistant: learning library on desktop and mobile"'),
     ('<h3>新手家醫看診助手：在醫療軟體裡，讓 AI 提出建議，讓醫師做決定</h3>', '<h3>Family Medicine Assistant: AI Suggests, Physicians Decide</h3>'),
     ('<span>個人專案</span>', '<span>Solo Project</span>'),
     ('#醫療', '#Healthcare'), ('#使用者訪談', '#User Interviews'),

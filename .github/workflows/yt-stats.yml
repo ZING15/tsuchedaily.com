@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: 抓取訂閱數、影片數與最新影片
+      - name: 抓取訂閱數與影片數
         run: python3 _tools/yt_stats.py
       - name: 有變動才提交
         run: |

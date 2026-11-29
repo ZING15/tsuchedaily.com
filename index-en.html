@@ -169,6 +169,21 @@ html:not(.js) .panel + .panel { margin-top: 72px; }
 .steps li::before { content: counter(step, decimal-leading-zero); font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--accent); }
 .steps h4 { margin: 4px 0 8px; font-size: 17px; }
 .steps p { margin: 0; font-size: 15px; color: var(--muted); }
+/* 新手家醫封面：筆電＋手機 Mockup（尺寸用 cqw 隨封面寬度等比縮放） */
+.cover.mock { position: relative; container-type: inline-size; background: linear-gradient(145deg, #e7eee9 0%, #dbe5df 100%); }
+:root[data-theme="dark"] .cover.mock { background: linear-gradient(145deg, #1f2a25 0%, #18211d 100%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cover.mock { background: linear-gradient(145deg, #1f2a25 0%, #18211d 100%); } }
+.mk-laptop { position: absolute; left: 7cqw; top: 6.5cqw; width: 66cqw; }
+.mk-screen { padding: 1.1cqw 1.1cqw 1.4cqw; background: #1b1d1f; border-radius: 2.2cqw 2.2cqw 0 0; box-shadow: 0 2cqw 4cqw rgb(0 0 0 / .18); }
+.mk-screen img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: .6cqw; }
+.mk-base { position: relative; left: -6%; width: 112%; height: 1.8cqw; background: linear-gradient(#d9dadc, #a9abaf); border-radius: 0 0 1.6cqw 1.6cqw; box-shadow: 0 1.2cqw 2.4cqw rgb(0 0 0 / .18); }
+.mk-base::before { content: ""; position: absolute; left: 50%; top: 0; width: 14%; height: 40%; transform: translateX(-50%); background: rgb(0 0 0 / .14); border-radius: 0 0 .8cqw .8cqw; }
+.mk-phone { position: absolute; right: 7cqw; bottom: 4.5cqw; width: 19cqw; padding: .9cqw; background: #111; border-radius: 3.6cqw; box-shadow: 0 2.4cqw 4.8cqw rgb(0 0 0 / .25); }
+.cover.mock.meow .mk-phone img { aspect-ratio: 672/1694; }
+.mk-phone img { display: block; width: 100%; height: auto; aspect-ratio: 750 / 1624; object-fit: cover; object-position: top; border-radius: 2.8cqw; }
+.cover.mock.meow { background: linear-gradient(145deg, #f8ecdc 0%, #efdcc4 100%); }
+:root[data-theme="dark"] .cover.mock.meow { background: linear-gradient(145deg, #2e2419 0%, #241c14 100%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cover.mock.meow { background: linear-gradient(145deg, #2e2419 0%, #241c14 100%); } }
 /* 露營區封面：頻道截圖，比例照原圖、不留白底 */
 .cover.yt-shot { aspect-ratio: 1822 / 1470; background: #0f0f0f; border: 0; }
 .cover.yt-shot img { object-fit: cover; object-position: top center; }
@@ -410,7 +425,7 @@ html.cs-open { overflow: hidden; }
       <p class="panel-quote"><span>Turning ambiguous needs into <mark>concrete decisions</mark></span></p>
       <div class="cases">
         <article class="case">
-          <div class="cover"><img src="assets/cover-meowho.webp" width="1920" height="1080" loading="lazy" alt="Meowho cover: cats are looking for someone who is ready. Scan your room for a 3D trial adoption."></div>
+          <div class="cover mock meow" role="img" aria-label="Meowho home page on desktop and mobile"><div class="mk-laptop"><div class="mk-screen"><img src="assets/meowho-cover/desktop.webp" width="792" height="495" loading="lazy" alt=""></div><div class="mk-base"></div></div><div class="mk-phone"><img src="assets/meowho-cover/mobile.webp?v=2" width="672" height="1694" loading="lazy" alt=""></div></div>
           <div class="case-body">
             <h3>Meowho: A 3D Trial Adoption That Lets the Cat Move In Before You Commit</h3>
             <div class="meta"><span>PM, Tech Lead</span><span>2026/10–2026/11</span><span>Team of 6</span></div>
@@ -442,7 +457,7 @@ html.cs-open { overflow: hidden; }
         </article>
 
         <article class="case">
-          <div class="cover"><img src="assets/c-library.jpg" alt="Family Medicine Assistant: learning library screen"></div>
+          <div class="cover mock" role="img" aria-label="Family Medicine Assistant: learning library on desktop and mobile"><div class="mk-laptop"><div class="mk-screen"><img src="assets/familymed/desktop.webp" width="1600" height="1000" loading="lazy" alt=""></div><div class="mk-base"></div></div><div class="mk-phone"><img src="assets/familymed/mobile.webp" width="750" height="1624" loading="lazy" alt=""></div></div>
           <div class="case-body">
             <h3>Family Medicine Assistant: AI Suggests, Physicians Decide</h3>
             <div class="meta"><span>PM, UX, Design, Build</span><span>2026/10</span><span>Solo Project</span></div>
@@ -775,6 +790,7 @@ html.cs-open { overflow: hidden; }
     <dl class="contact">
       <div><dt>Email</dt><dd><a href="mailto:zingheartkingandfate@gmail.com">zingheartkingandfate@gmail.com</a></dd></div>
       <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/%E5%AD%90%E5%93%B2-%E9%BB%83-076a33236/" target="_blank" rel="noopener">Tsu-Che Huang <span aria-hidden="true">↗</span></a></dd></div>
+      <div><dt>GitHub</dt><dd><a href="https://github.com/ZING15" target="_blank" rel="noopener">ZING15 <span aria-hidden="true">↗</span></a></dd></div>
       <div><dt>CV</dt><dd><a href="assets/Jerry Huang_CV.pdf" target="_blank" rel="noopener">Jerry Huang_CV.pdf <span aria-hidden="true">↗</span></a></dd></div>
     </dl>
   </section>
@@ -812,7 +828,7 @@ html.cs-open { overflow: hidden; }
 </dialog>
 
 
-<footer>Tsu-Che Huang · The Family Medicine Assistant is a course practice project built on mock data and government open data; it does not provide clinical advice.</footer>
+<footer>© 2026 Tsu-Che Huang. All rights reserved.</footer>
 
 <script>
 (function () {
