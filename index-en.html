@@ -169,25 +169,38 @@ html:not(.js) .panel + .panel { margin-top: 72px; }
 .steps li::before { content: counter(step, decimal-leading-zero); font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--accent); }
 .steps h4 { margin: 4px 0 8px; font-size: 17px; }
 .steps p { margin: 0; font-size: 15px; color: var(--muted); }
-.marquee { display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.marquee-track { flex: none; display: flex; align-items: center; gap: 56px; margin: 0; padding: 12px 28px; list-style: none; animation: marquee 45s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-.marquee-track li { flex: none; height: 44px; display: grid; place-items: center; }
-.marquee-track img { width: auto; max-width: 180px; object-fit: contain; filter: grayscale(1); opacity: .7; transition: filter .2s, opacity .2s; }
-.marquee-track li:hover img { filter: none; opacity: 1; }
-:root[data-theme="dark"] .marquee-track img { filter: grayscale(1) invert(1); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .marquee-track img { filter: grayscale(1) invert(1); } }
-.marquee-track img.mono, .marquee-track li:hover img.mono { filter: brightness(0); }
-:root[data-theme="dark"] .marquee-track img.mono { filter: brightness(0) invert(1); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .marquee-track img.mono { filter: brightness(0) invert(1); } }
-@keyframes marquee { to { transform: translateX(-100%); } }
-@media (prefers-reduced-motion: reduce) { .marquee { -webkit-mask-image: none; mask-image: none; } .marquee-track { animation: none; flex-wrap: wrap; flex: 1; gap: 24px 40px; padding: 0; } .marquee-track[aria-hidden] { display: none; } }
-.embeds { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: start; }
-.embed { border-radius: 20px; overflow: hidden; border: 1px solid var(--rule); background: var(--surface); }
-.embed iframe { display: block; width: 100%; border: 0; }
-.embed.yt iframe { aspect-ratio: 16 / 9; }
-.embed.ig iframe { height: 470px; }
-@media (max-width: 860px) { .steps, .embeds { grid-template-columns: 1fr; } }
+/* 露營區封面：頻道截圖，比例照原圖、不留白底 */
+.cover.yt-shot { aspect-ratio: 1822 / 1470; background: #0f0f0f; border: 0; }
+.cover.yt-shot img { object-fit: cover; object-position: top center; }
+/* 合作品牌輪播：每張卡片連到該產品的 Instagram Reel */
+.bc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.bc-head h4 { margin: 0; }
+.bc-nav { display: flex; gap: 8px; }
+.bc-arrow { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--rule); background: var(--surface); color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
+.bc-arrow:hover:not(:disabled) { border-color: var(--ink); }
+.bc-arrow:disabled { opacity: .35; cursor: default; }
+.camp { grid-template-columns: minmax(0, 1fr); }
+.camp-sub { min-width: 0; }
+.bc-track { min-width: 0; max-width: 100%; list-style: none; margin: 0; padding: 4px 2px 12px; display: grid; grid-auto-flow: column; grid-auto-columns: 220px; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.bc-track::-webkit-scrollbar { display: none; }
+.bc-track li { scroll-snap-align: start; }
+.bc { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 18px; border-radius: 16px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); text-decoration: none; transition: border-color .2s, transform .2s; }
+.bc:hover { border-color: var(--ink); transform: translateY(-2px); }
+.bc-logo { height: 52px; display: flex; align-items: center; margin-bottom: 6px; padding-right: 34px; }
+.bc-logo img { width: auto; max-width: 100%; object-fit: contain; filter: grayscale(1); opacity: .75; transition: filter .2s, opacity .2s; }
+.bc:hover .bc-logo img { filter: none; opacity: 1; }
+.bc-logo img.mono, .bc:hover .bc-logo img.mono { filter: brightness(0); }
+:root[data-theme="dark"] .bc-logo img { filter: grayscale(1) invert(1); }
+:root[data-theme="dark"] .bc-logo img.mono { filter: brightness(0) invert(1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bc-logo img { filter: grayscale(1) invert(1); } :root:not([data-theme="light"]) .bc-logo img.mono { filter: brightness(0) invert(1); } }
+.bc-prod { font-weight: 700; line-height: 1.45; padding-right: 8px; }
+.bc { position: relative; }
+.bc-go { position: absolute; top: 14px; right: 14px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; color: var(--muted); transition: color .2s, background .2s; }
+.bc-go svg { width: 18px; height: 18px; }
+.bc:hover .bc-go { color: var(--ink); background: var(--chip); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .bc-track { scroll-behavior: auto; } .bc:hover { transform: none; } }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
 
 /* Experience (Figma: 左欄公司＋介紹、右欄職稱與內容) */
 .jobs { display: grid; gap: 0; }
@@ -634,11 +647,16 @@ html.cs-open { overflow: hidden; }
       <h3 class="panel-label">Camping</h3>
       <p class="panel-quote"><span>From a single tent, turning a hobby into <mark>brand partnerships and a community</mark></span></p>
       <div class="camp">
-        <div class="cover"><img src="assets/video-youtube.png" loading="lazy" alt="Tsuche Daily YouTube channel home page"></div>
+        <div class="cover yt-shot"><img src="assets/youtube-channel.webp" width="1822" height="1470" loading="lazy" alt="Tsuche Daily YouTube channel home page"></div>
         <div class="camp-head">
-          <h3>Tsuche Daily: Camping Content & Group Camping Events</h3>
+          <h3>Tsuche Daily: Turning a Camping Hobby into Content, Partnerships, and Community</h3>
           <div class="meta"><span>Creator, Organizer</span><span>2023/11–On Going</span></div>
-          <p>I started camping in November 2023 just to give it a try and pick up a new hobby. I began filming every trip, pitched brand partnerships on my own, and started organizing group camping trips. What began as a personal hobby gradually became a project with schedules, partner contacts, and headcounts to manage.</p>
+          <p>In November 2023, I took up camping to spend more time in nature outside of work and to build a hobby I could sustain long term. Inspired by Japanese immersive camping videos, I began documenting my own camping life.</p>
+          <p>I then reached out to brands I loved to pitch collaborations, handling everything from writing partnership proposals and planning scripts to filming, and went on to complete a range of product partnerships. I also began organizing trips with others, growing a two-person hobby into group camps of 10 to 20 people.</p>
+          <div class="btns">
+          <a class="ext" href="https://www.youtube.com/@tsuche_daily" target="_blank" rel="noopener">YouTube Channel <span aria-hidden="true">↗</span></a>
+          <a class="ext" href="https://www.instagram.com/tsuche_daily/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a>
+        </div>
         </div>
         <div class="stats">
             <div class="stat"><b>15</b><span>Brand partners</span></div>
@@ -653,17 +671,8 @@ html.cs-open { overflow: hidden; }
             <li><h4>Organize group trips</h4><p>Grew from solo trips to 6 group trips of 10+ people, with up to 20 on a single trip, coordinating dates, headcount, and campsites so everyone has a smooth experience.</p></li>
         </ol>
         <div class="camp-sub">
-          <h4>Brand Partners</h4>
-          <div class="marquee"><ul class="marquee-track"><li><img class="mono" src="assets/brands/htc.svg" alt="HTC" style="height:22px"></li><li><img src="assets/brands/tiann.png" alt="鈦安 TiANN" style="height:40px"></li><li><img src="assets/brands/presto.png" alt="可易家電 Presto" style="height:34px"></li><li><img class="mono" src="assets/brands/thinker.png" alt="新納企業 THINKER" style="height:30px"></li><li><img src="assets/brands/rhinoshield.svg" alt="RHINOSHIELD 犀牛盾" style="height:16px"></li><li><img src="assets/brands/unipapa.svg" alt="Unipapa" style="height:26px"></li><li><img src="assets/brands/kzm.svg" alt="KZM" style="height:22px"></li><li><img src="assets/brands/sync40.png" alt="Sync40" style="height:30px"></li><li><img src="assets/brands/recolte.svg" alt="récolte" style="height:22px"></li><li><img src="assets/brands/beango.svg" alt="BeanGo Cube" style="height:28px"></li><li><img src="assets/brands/folin.png" alt="Folin" style="height:34px"></li><li><img class="mono" src="assets/brands/haokuanxi.webp" alt="好關係 HAOKUANXI" style="height:44px"></li><li><img src="assets/brands/sansui.png" alt="SANSUI 山水" style="height:24px"></li><li><img class="mono" src="assets/brands/offline.webp" alt="OFFLINE" style="height:28px"></li><li><img class="mono" src="assets/brands/sleepytofu.svg" alt="眠豆腐 Sleepy Tofu" style="height:30px"></li></ul><ul class="marquee-track" aria-hidden="true"><li><img class="mono" src="assets/brands/htc.svg" alt="" style="height:22px"></li><li><img src="assets/brands/tiann.png" alt="" style="height:40px"></li><li><img src="assets/brands/presto.png" alt="" style="height:34px"></li><li><img class="mono" src="assets/brands/thinker.png" alt="" style="height:30px"></li><li><img src="assets/brands/rhinoshield.svg" alt="" style="height:16px"></li><li><img src="assets/brands/unipapa.svg" alt="" style="height:26px"></li><li><img src="assets/brands/kzm.svg" alt="" style="height:22px"></li><li><img src="assets/brands/sync40.png" alt="" style="height:30px"></li><li><img src="assets/brands/recolte.svg" alt="" style="height:22px"></li><li><img src="assets/brands/beango.svg" alt="" style="height:28px"></li><li><img src="assets/brands/folin.png" alt="" style="height:34px"></li><li><img class="mono" src="assets/brands/haokuanxi.webp" alt="" style="height:44px"></li><li><img src="assets/brands/sansui.png" alt="" style="height:24px"></li><li><img class="mono" src="assets/brands/offline.webp" alt="" style="height:28px"></li><li><img class="mono" src="assets/brands/sleepytofu.svg" alt="" style="height:30px"></li></ul></div>
-        </div>
-        <div class="embeds">
-          <div class="embed yt"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UU59fw6oJCNuQE8skTFlDynA" title="Latest videos from Tsuche Daily on YouTube" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-          <div class="embed ig"><iframe src="https://www.instagram.com/tsuche_daily/embed" title="Tsuche Daily on Instagram" loading="lazy" scrolling="no"></iframe></div>
-        </div>
-        <div class="btns">
-          <a class="ext" href="https://www.youtube.com/@tsuche_daily" target="_blank" rel="noopener">YouTube Channel <span aria-hidden="true">↗</span></a>
-          <a class="ext" href="https://www.instagram.com/tsuche_daily/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a>
-          <a class="ext" href="https://www.zeczec.com/projects/roamer-4-x-51mm" target="_blank" rel="noopener">zeczec Crowdfunding Campaign <span aria-hidden="true">↗</span></a>
+          <div class="bc-head"><h4>Brand Partners & Products</h4><div class="bc-nav"><button class="bc-arrow" type="button" data-dir="-1" aria-label="Previous">‹</button><button class="bc-arrow" type="button" data-dir="1" aria-label="Next">›</button></div></div>
+          <ul class="bc-track" aria-label="Brand partners and Reels"><li><a class="bc" href="https://www.instagram.com/reel/DfPCvNCB-ZY/" target="_blank" rel="noopener"><span class="bc-logo"><img class="mono" src="assets/brands/htc.svg" alt="" style="height:22px" loading="lazy"></span><span class="bc-prod">VIVE EAGLE</span><span class="bc-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span><span class="sr"> (watch the Reel on Instagram)</span></a></li><li><a class="bc" href="https://www.instagram.com/reel/Df8v34ZB7me/" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/brands/tiann.png" alt="" style="height:40px" loading="lazy"></span><span class="bc-prod">Pure Titanium Multi-Use Cutting Board</span><span class="bc-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span><span class="sr"> (watch the Reel on Instagram)</span></a></li><li><a class="bc" href="https://www.instagram.com/reel/DasSm_RhqKC/" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/brands/tiann.png" alt="" style="height:40px" loading="lazy"></span><span class="bc-prod">Pure Titanium Cutlery</span><span class="bc-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span><span class="sr"> (watch the Reel on Instagram)</span></a></li><li><a class="bc" href="https://www.instagram.com/reel/DdIne9SBK0N/" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/brands/rhinoshield.svg" alt="" style="height:16px" loading="lazy"></span><span class="bc-prod">AirX + Impact Screen Protector PRO</span><span class="bc-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span><span class="sr"> (watch the Reel on Instagram)</span></a></li><li><a class="bc" href="https://www.instagram.com/reel/Ddaht-0BIXr/" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/brands/unipapa.svg" alt="" style="height:26px" loading="lazy"></span><span class="bc-prod">M1 / M1+ Solid-State Magnetic Power Bank</span><span class="bc-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span><span class="sr"> (watch the Reel on Instagram)</span></a></li><li><a class="bc" href="https://www.instagram.com/reel/DdX9Ah9hqg0/" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/brands/unipapa.svg" alt="" style="height:26px" loading="lazy"></span><span class="bc-prod">100W Fast-Charging Power Strip</span><span class="bc-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span><span class="sr"> (watch the Reel on Instagram)</span></a></li><li><a class="bc" href="https://www.instagram.com/reel/DZ9GmdXBCXE/" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/brands/kzm.svg" alt="" style="height:22px" loading="lazy"></span><span class="bc-prod">FIELD TX 4.5L Insulated Water Jug Set</span><span class="bc-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span><span class="sr"> (watch the Reel on Instagram)</span></a></li><li><a class="bc" href="https://www.instagram.com/reel/DcAaes6hQcc/" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/brands/recolte.svg" alt="" style="height:22px" loading="lazy"></span><span class="bc-prod">RFN-2 Cordless Circulation Fan</span><span class="bc-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span><span class="sr"> (watch the Reel on Instagram)</span></a></li><li><a class="bc" href="https://www.instagram.com/reel/DbFL_I_zulX/" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/brands/beango.svg" alt="" style="height:28px" loading="lazy"></span><span class="bc-prod">Roamer Portable Espresso Maker</span><span class="bc-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span><span class="sr"> (watch the Reel on Instagram)</span></a></li><li><a class="bc" href="https://www.instagram.com/reel/DamRg3tB-va/" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/brands/folin.png" alt="" style="height:34px" loading="lazy"></span><span class="bc-prod">Multi-Purpose Cross-Flow Fan</span><span class="bc-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span><span class="sr"> (watch the Reel on Instagram)</span></a></li><li><a class="bc" href="https://www.instagram.com/reel/DZMKTz7BltB/" target="_blank" rel="noopener"><span class="bc-logo"><img class="mono" src="assets/brands/haokuanxi.webp" alt="" style="height:44px" loading="lazy"></span><span class="bc-prod">Double-Gauze Breathable Bedding Set</span><span class="bc-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span><span class="sr"> (watch the Reel on Instagram)</span></a></li><li><a class="bc" href="https://www.instagram.com/reel/DX-5uFSTEqE/" target="_blank" rel="noopener"><span class="bc-logo"><img src="assets/brands/sansui.png" alt="" style="height:24px" loading="lazy"></span><span class="bc-prod">SI-Q5S Automatic Ice Maker</span><span class="bc-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span><span class="sr"> (watch the Reel on Instagram)</span></a></li><li><a class="bc" href="https://www.instagram.com/reel/DV8SgiqE_DY/" target="_blank" rel="noopener"><span class="bc-logo"><img class="mono" src="assets/brands/offline.webp" alt="" style="height:28px" loading="lazy"></span><span class="bc-prod">Vector Y Clothes Rack</span><span class="bc-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span><span class="sr"> (watch the Reel on Instagram)</span></a></li><li><a class="bc" href="https://www.instagram.com/reel/DT2ZOWpgYFL/" target="_blank" rel="noopener"><span class="bc-logo"><img class="mono" src="assets/brands/sleepytofu.svg" alt="" style="height:30px" loading="lazy"></span><span class="bc-prod">Ao Dou Pi Pillow Pad</span><span class="bc-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span><span class="sr"> (watch the Reel on Instagram)</span></a></li><li><a class="bc" href="https://www.instagram.com/reel/DSR6ykAk__s/" target="_blank" rel="noopener"><span class="bc-logo"><img class="mono" src="assets/brands/sleepytofu.svg" alt="" style="height:30px" loading="lazy"></span><span class="bc-prod">Nap Pillow</span><span class="bc-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span><span class="sr"> (watch the Reel on Instagram)</span></a></li></ul>
         </div>
       </div>
     </div>
@@ -933,6 +942,24 @@ fetch('assets/yt-stats.json', { cache: 'no-cache' }).then(function (r) { return 
     el.textContent = typeof v === 'number' ? v.toLocaleString('en-US') : v;
   });
 }).catch(function () {});
+</script>
+<script>
+/* 合作品牌輪播：左右箭頭一次捲動一個畫面寬 */
+(function () {
+  var track = document.querySelector('.bc-track');
+  if (!track) return;
+  var btns = document.querySelectorAll('.bc-arrow');
+  function sync() {
+    var max = track.scrollWidth - track.clientWidth - 2;
+    btns[0].disabled = track.scrollLeft <= 2;
+    btns[1].disabled = track.scrollLeft >= max;
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () { track.scrollBy({ left: +b.dataset.dir * track.clientWidth * 0.9 }); });
+  });
+  track.addEventListener('scroll', sync, { passive: true });
+  addEventListener('resize', sync); sync();
+})();
 </script>
 </body>
 </html>
