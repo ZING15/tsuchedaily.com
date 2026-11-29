@@ -41,6 +41,11 @@ INDEX = COMMON + [
     ('<li>需求訪談與跨領域轉譯</li>', '<li>Stakeholder Interviews & Communication</li>'),
     ('<li>POC 概念驗證與可行性評估</li>', '<li>Proof of Concept & Feasibility Analysis</li>'),
     ('href="assets/黃子哲_CV.pdf" target="_blank" rel="noopener" download>', 'href="assets/Jerry Huang_CV.pdf" target="_blank" rel="noopener" download>'),
+    # Header nav
+    ('<a href="#works">專案經驗</a>', '<a href="#works">Showcase</a>'),
+    ('<a href="#experience">工作經歷</a>', '<a href="#experience">Experience</a>'),
+    ('<a href="#about">關於我</a>', '<a href="#about">About</a>'),
+    ('<a href="#contact">聯絡我</a>', '<a href="#contact">Contact</a>'),
     ('>聯絡我</a>', '>Contact Me</a>'),
     ('download>下載CV</a>', 'download>Download CV</a>'),
     # Section titles
