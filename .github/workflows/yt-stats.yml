@@ -1,0 +1,48 @@
+name: 更新 YouTube 頻道數據
+
+on:
+  schedule:
+    - cron: "0 22 * * *"   # 每天台灣時間 06:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 抓取訂閱數與影片數
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request, datetime, sys
+          req = urllib.request.Request(
+              "https://www.youtube.com/@tsuche_daily?hl=en",
+              headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en"})
+          html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
+          def num(label):
+              m = re.search(r'"content":"([0-9.,]+)(K?) ' + label + '"', html)
+              if not m: return None
+              n = float(m.group(1).replace(",", ""))
+              return int(round(n * 1000)) if m.group(2) else int(n)
+          subs, videos = num("subscribers"), num("videos")
+          if subs is None or videos is None:
+              print("解析失敗，保留舊數據"); sys.exit(0)
+          try:
+              old = json.load(open("assets/yt-stats.json"))
+          except Exception:
+              old = {}
+          if old.get("subscribers") == subs and old.get("videos") == videos:
+              print("數據沒變，不提交"); sys.exit(0)
+          now = datetime.datetime.utcnow() + datetime.timedelta(hours=8)
+          data = {"subscribers": subs, "videos": videos, "updated": now.strftime("%Y/%m/%d")}
+          json.dump(data, open("assets/yt-stats.json", "w"), ensure_ascii=False, indent=2)
+          print(data)
+          PY
+      - name: 有變動才提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add assets/yt-stats.json
+          git diff --cached --quiet || (git commit -m "更新 YouTube 頻道數據" && git push)

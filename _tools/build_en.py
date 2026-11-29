@@ -1,0 +1,250 @@
+"""從中文版產生英文版：python3 _tools/build_en.py
+中文頁面改了之後重跑一次即可；若某段中文對不到翻譯，會列出來提醒補翻。"""
+import os, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+def build(src, dst, pairs):
+    s = open(os.path.join(ROOT, src), encoding='utf-8').read()
+    missing = []
+    for zh, en in pairs:
+        if zh not in s:
+            missing.append(zh[:40]); continue
+        s = s.replace(zh, en)
+    open(os.path.join(ROOT, dst), 'w', encoding='utf-8').write(s)
+    print(f'{dst}: {len(pairs) - len(missing)}/{len(pairs)} translated')
+    for m in missing: print('  未對到：', m)
+    return missing
+
+COMMON = [
+    ('<html lang="zh-Hant">', '<html lang="en">'),
+    ('<a class="lang-toggle" href="index-en.html" hreflang="en" lang="en" data-lang="en" aria-label="Switch to English">EN</a>',
+     '<a class="lang-toggle" href="index.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh" aria-label="切換成中文">中</a>'),
+    ('aria-label="切換深色／淺色模式"', 'aria-label="Toggle dark / light mode"'),
+    ('aria-label="黃子哲 Huang Tsu-Che"', 'aria-label="Tsu-Che Huang"'),
+]
+
+INDEX = COMMON + [
+    ('<footer>黃子哲 Huang Tsu-Che · 新手家醫看診助手為課程練習專案，使用假資料與政府開放資料，非臨床建議。</footer>',
+     '<footer>Tsu-Che Huang · The Family Medicine Assistant is a course practice project built on mock data and government open data; it does not provide clinical advice.</footer>'),
+    ('<script>try{if(localStorage.getItem("lang")==="en"&&!location.search.includes("lang=zh"))location.replace("index-en.html"+location.hash)}catch(e){}</script>\n', ''),
+    ('<title>黃子哲 Huang Tsu-Che</title>', '<title>Tsu-Che Huang | Product Manager Portfolio</title>'),
+    ('aria-label="主要導覽"', 'aria-label="Main navigation"'),
+    ('aria-label="作品分類"', 'aria-label="Work categories"'),
+    # Hero
+    ('alt="黃子哲的大頭照"', 'alt="Portrait of Tsu-Che Huang"'),
+    ('Product Manager · 醫療軟體', 'Product Manager · Healthcare Software'),
+    ('<h1>我從使用者沒說出口的問題出發，做出產品，再用他們的回饋修正。</h1>', "<h1>I start from the problems users don't say out loud, build the product, and refine it with their feedback.</h1>"),
+    ('<li>4 年 UI/UX 與前端經驗</li>', '<li>4 years in UI/UX & front-end</li>'),
+    ('<li>醫師訪談與試用迭代</li>', '<li>Physician interviews & pilot iterations</li>'),
+    ('<li>AI 應用開發</li>', '<li>AI application development</li>'),
+    ('Download CV（待補）', 'Download CV (coming soon)'),
+    ('>看案例</a>', '>View Work</a>'),
+    # Section titles
+    ('<h2>專案經驗</h2><p>Showcase</p>', '<h2>Showcase</h2><p>Selected Work</p>'),
+    ('<h2>工作經歷</h2><p>Work Experience</p>', '<h2>Work Experience</h2><p>Career</p>'),
+    ('<h2>關於我</h2><p>About</p>', '<h2>About</h2><p>Who I Am</p>'),
+    ('<h2>聯絡我</h2><p>Contact</p>', '<h2>Contact</h2><p>Get in Touch</p>'),
+    ('總覽<span>Overview</span>', 'Overview'),
+    ('決策與取捨<span>Decisions</span>', 'Decisions'),
+    ('關鍵成果<span>Key Outcomes</span>', 'Key Outcomes'),
+    ('要解決的問題<span>Problem</span>', 'Problem'),
+    # Quotes
+    ('把模糊的需求，拆成<mark>能被驗證的決定</mark>', 'Turning ambiguous needs into <mark>decisions that can be validated</mark>'),
+    ('在檔期的壓力下，讓活動訊息<mark>一眼看懂、一點就到</mark>', 'Under campaign deadlines, making every message <mark>clear at a glance and one click away</mark>'),
+    ('把天馬行空的想像，<mark>收斂在方圓之中</mark>', 'Shaping bold ideas <mark>within clear constraints</mark>'),
+    # Meowho
+    ('alt="Meowho喵戶封面：貓在找準備好的你，掃描房間 3D 試養，讓貓先住進你家"', 'alt="Meowho cover: cats are looking for someone who is ready. Scan your room for a 3D trial adoption."'),
+    ('<h3>Meowho喵戶：掃描房間 3D 試養，讓貓先住進你家</h3>', '<h3>Meowho: A 3D Trial Adoption That Lets the Cat Move In Before You Commit</h3>'),
+    ('#AI 團體專題', '#AI Team Project'), ('#組長', '#Team Lead'),
+    ('<li>流浪貓從中途到新家的領養平台，用 AI 和 3D 讓想養貓的人在帶貓回家前，先確認自己準備好了。</li>', "<li>An adoption platform that follows stray cats from foster care to a new home, using AI and 3D so prospective adopters can confirm they're ready before bringing a cat home.</li>"),
+    ('<li>擔任組長：負責整合 6 人的分工與主線串接（建立貓咪 → 提出領養 → 移轉貓咪），並開發「AI 幫我找貓」語意搜尋。</li>', '<li>As team lead, I coordinated a six-person team, integrated the core flow (create cat profile → submit adoption request → transfer cat), and built the “AI Cat Finder” semantic search.</li>'),
+    ('<li>找貓時：領養人只能看照片挑貓，看不出合不合。</li>', '<li>Finding a cat: adopters can only judge by photos, with no sense of compatibility.</li>'),
+    ('<li>審核時：中途沒有客觀依據，只能靠直覺判斷。</li>', '<li>Screening: foster caregivers have no objective basis and must rely on intuition.</li>'),
+    ('<li>帶回家後：新手才發現自己沒準備好，最後退養。</li>', "<li>After adoption: first-time owners discover they weren't prepared, and the cat is returned.</li>"),
+    ('<li>正式網站已上線（meowho.vercel.app）。中途可以用一段話建檔、用一張照片產生 3D 貓；領養人拍一支居家影片就能把房間轉成 3D，讓貓先住進來試養，最後產出試養報告。</li>', '<li>Live in production (meowho.vercel.app). Foster caregivers create a profile from a short voice note and generate a 3D cat from a single photo; adopters turn a home video into a 3D room, run a trial adoption, and receive a trial report.</li>'),
+    ('<li>技術：Next.js、Supabase pgvector 語意搜尋、Azure OpenAI，以及 Gaussian Splatting 影片轉 3D 房間。</li>', '<li>Tech: Next.js, Supabase pgvector semantic search, Azure OpenAI, and Gaussian Splatting for video-to-3D room reconstruction.</li>'),
+    # Family medicine
+    ('alt="新手家醫看診助手：學習庫畫面"', 'alt="Family Medicine Assistant: learning library screen"'),
+    ('<h3>新手家醫看診助手：在醫療軟體裡，讓 AI 提出建議，讓醫師做決定</h3>', '<h3>Family Medicine Assistant: AI Suggests, Physicians Decide</h3>'),
+    ('<span>個人專案</span>', '<span>Solo Project</span>'),
+    ('#醫療', '#Healthcare'), ('#使用者訪談', '#User Interviews'),
+    ('練習專案，使用假資料與政府開放資料', 'Practice project using mock data and government open data'),
+    ('<p>給新手家醫科醫師的學習與看診輔助工具：收藏期刊圖表的學習庫、寫病歷時的用藥候選、長輩看得懂的圖卡式衛教單。</p>', '<p>A learning and clinical-support tool for junior family physicians: a library for saved journal figures, medication suggestions while charting, and illustrated patient-education sheets that older patients can understand.</p>'),
+    ('<li>訪談 3 位醫師，發現他們把期刊圖表存在手機相簿與備忘錄，需要時只能一張一張翻找。</li>', '<li>Interviewed 3 physicians and found they kept journal figures in phone photo albums and notes, scrolling through them one by one when needed.</li>'),
+    ('<li>優先順序定為學習庫 &gt; 用藥推薦 &gt; 衛教單；醫師已在用 OpenEvidence，所以不自建文獻查詢，定位成它的下游。</li>', '<li>Prioritized learning library &gt; medication suggestions &gt; patient education. Because physicians already use OpenEvidence, I positioned the tool downstream of it rather than building literature search.</li>'),
+    ('「那些圖片……需要查的時候，就是反覆的，拿出來看」', '“Those images… whenever I need to check something, I just keep pulling them out again and again.”'),
+    ('<li>AI 原本把 DOI 與期刊資訊設為必填。醫師筆記來源很雜，我改成選填並由 AI 自動帶入，看不到就留空，不准杜撰。</li>', "<li>The AI initially made DOI and journal details required. Since physicians' notes come from many sources, I made them optional and AI-filled: left blank when not visible, never fabricated.</li>"),
+    ('<li>系統只推薦，寫入病歷、開藥區或交給病人的內容都要醫師確認；不自動診斷、不判讀影像、不保存可識別病人的資料。</li>', '<li>The system only recommends. Anything written to the chart, the prescription panel, or handed to patients requires physician confirmation; no automated diagnosis, no image interpretation, and no storage of identifiable patient data.</li>'),
+    ('<li>串接 TFDA 藥品、健保署用藥品項與 ICD-10-CM 開放資料，部署到 Azure 供醫師試用。</li>', '<li>Integrated TFDA drug data, NHIA reimbursed-drug listings, and ICD-10-CM open data, and deployed to Azure for a physician pilot.</li>'),
+    ('<li>2026/10/8 起醫師試用，依回饋在 10/13、10/14 迭代：症狀對症用藥、頻率天數可自訂、圖卡式衛教單。</li>', '<li>The physician pilot began on 2026/10/8; I shipped iterations on 10/13 and 10/14 based on feedback: symptom-based medications, customizable frequency and duration, and illustrated education sheets.</li>'),
+    ('<li>試用結束後醫師沒有繼續使用，下一步想釐清原因。</li>', '<li>The physician did not keep using the tool after the pilot; understanding why is my next step.</li>'),
+    # eXross
+    ('alt="書紐 eXross 改版封面：筆電、手機與平板畫面"', 'alt="eXross redesign cover: laptop, phone, and tablet screens"'),
+    ('<h3>書紐 eXross 改版與 Design System</h3>', '<h3>eXross Redesign & Design System</h3>'),
+    ('#華藝數位', '#Airiti'),
+    ('已交付開發，產品仍在開發中', 'Handed off to development; product still in progress'),
+    ('<p>產品要重新改版，但過去沒有 Design System。前端工程師只能專注在功能開發，整體版面和色系沒有人從易用、易讀的角度規劃。</p>', '<p>The product needed a full redesign but had never had a design system. Front-end engineers focused on features, and no one owned layout and color from a usability and readability standpoint.</p>'),
+    ('<li>改版的同時建立 Design System 與 Variable，讓工程師拿到一致、可重複使用的元件和規則，而不是一張張畫面。</li>', '<li>Built a design system and variables alongside the redesign, giving engineers consistent, reusable components and rules instead of one-off screens.</li>'),
+    ('<li>Design System 已交付開發團隊。交付後我離職，產品目前仍在開發中。</li>', '<li>Delivered the design system to the development team. I left the company after the handoff; the product is still in development.</li>'),
+    ('>尚未上線</button>', '>Not yet launched</button>'),
+    # Tasteme
+    ('alt="Tasteme 良品媒合平台封面：店家介紹與我的訂單畫面"', 'alt="Tasteme cover: store details and My Orders screens"'),
+    ('<h3>Tasteme 良品媒合平台：使用者經驗改善研究</h3>', '<h3>Tasteme Surplus Food Platform: UX Improvement Research</h3>'),
+    ('#企業合作', '#Industry Collaboration'), ('#專案管理', '#Project Management'),
+    ('交付後結束，未能上線驗證', 'Concluded at handoff; not validated after launch'),
+    ('<li>企業合作：與 Tasteme 團隊共同執行改善使用者體驗的研究。</li>', '<li>Industry collaboration: conducted UX improvement research together with the Tasteme team.</li>'),
+    ('<li>擔任 PM：制訂專案時程，控管整體方向，準時交付產出。</li>', '<li>As PM, I set the project timeline, steered the overall direction, and delivered on schedule.</li>'),
+    ('<li>UX 研究：與企業端、使用者端溝通需求，以問卷做量化、引導式訪談做質化。</li>', '<li>UX research: aligned needs with both the business and its users, using surveys for quantitative and guided interviews for qualitative insight.</li>'),
+    ('<li>使用者找不到想要的品項，所以用常見分類做快速導覽。</li>', "<li>Users couldn't find the items they wanted, so I added quick navigation by common categories.</li>"),
+    ('<li>熱門店家要等很久又不知道要等多久，所以選店家時就顯示前面有幾位候補，讓使用者自己分流到其他店，也減輕熱門店的尖峰壓力。</li>', '<li>Popular stores had long, unpredictable waits, so the store list now shows how many people are waiting, letting users redirect to other stores and easing peak load on popular ones.</li>'),
+    ('<li>很多人提到系統不穩定，但那屬於後端範疇，這次集中處理介面層能改善的兩個痛點。</li>', '<li>Many users mentioned system instability, but that was a back-end issue; this round focused on the two pain points the interface could solve.</li>'),
+    ('<li>專案交付後結束，沒有上線數據。如果能驗證，我會看兩個指標：從找品項到下單的時間，以及看到候補人數後轉到其他店下單的比例。</li>', '<li>The project ended at handoff, so there is no post-launch data. To validate it, I would track two metrics: time from browsing to ordering, and the share of users who order from another store after seeing the waitlist.</li>'),
+    ('<li>研究規模：回收 124 份有效問卷，訪談 5 位使用者。問卷顯示領取時間是影響下單最重要的資訊，訂單狀態是否清楚最影響推薦意願。</li>', '<li>Research scope: 124 valid survey responses and 5 user interviews. Pickup time was the most important factor in ordering, and order-status clarity had the biggest effect on willingness to recommend.</li>'),
+    # Workshop
+    ('alt="UX 顧客讀心術工作坊現場：我在台前帶領覆盤流程，學員圍桌參與"', 'alt="UX Mind-Reading workshop: leading the debrief while participants work around the table"'),
+    ('<h3>UX 顧客讀心術：給 UX 入門者的遊戲化工作坊</h3>', '<h3>UX Mind-Reading: A Gamified Workshop for UX Beginners</h3>'),
+    ('#工作坊設計', '#Workshop Design'), ('#遊戲化', '#Gamification'),
+    ('<p>打造 2 小時的 UX 入門工作坊，把 UX 知識放進遊戲：學員扮演建商，訪談不同市場的客群，在資源有限的情況下規劃土地，從做中學。</p>', '<p>Designed a two-hour introductory UX workshop that turns UX knowledge into a game: participants play property developers, interview customer segments in different markets, and plan land use with limited resources, learning by doing.</p>'),
+    ('<li>訪談 6 位受訪者，問參與工作坊的經驗、學 UX 的動機、期待帶走什麼。2 對 1 訪談，每次 30 分鐘，用親和圖整理。</li>', '<li>Interviewed 6 people about past workshop experiences, their motivation for learning UX, and what they hoped to take away. Two interviewers per session, 30 minutes each, synthesized with an affinity diagram.</li>'),
+    ('<li>歸納出四個方向：簡單易懂、多輪玩中學並有引導角色、有競爭關係、跟現實生活有關聯。</li>', '<li>Identified four directions: easy to understand, multiple rounds of learning through play with a guide, competition, and real-life relevance.</li>'),
+    ('<li>依方向提出 3 個原型：猜猜我是誰（訪談與 CRM）、大富翁（市場變化與 UX 工具）、AB 寵物店（探索、假設、驗證）。</li>', '<li>Proposed 3 prototypes: Guess Who (interviews & CRM), Monopoly (market change & UX tools), and A/B Pet Shop (explore, hypothesize, validate).</li>'),
+    ('<li>POC 請受訪者把 10 枚代幣分給三個遊戲，結果猜猜我是誰 24、大富翁 23、AB 寵物店 13。前兩名差距很小，所以再看質化訪談，最常被提到的是主題性、專家引導、專業能力深入練習、真實職場情境，最終設計以這四點為準。</li>', '<li>In the POC, participants split 10 tokens across the three games: Guess Who 24, Monopoly 23, A/B Pet Shop 13. With the top two nearly tied, I turned to the qualitative interviews. The most-cited themes were a clear theme, expert guidance, in-depth skill practice, and a realistic workplace context, and these four shaped the final design.</li>'),
+    ('<li>流程設計成兩輪：小組擬訪綱、訪談、整理提案、市場驗證，第一輪提案當 POC，第二輪再訪談修正。每組配一位小天使即時引導，因為受訪者提到不知道該怎麼進行遊戲。</li>', "<li>Designed a two-round flow: draft an interview guide, interview, consolidate a proposal, and validate with the market. Round one served as the POC and round two refined it through more interviews. Each group had a facilitator for real-time guidance, since interviewees said they wouldn't know how to play.</li>"),
+    ('<li>9 份回饋問卷（1–10 分）：8 人推薦意願 7 分以上；滿意度 6 人給 7 分；易學度 6 人給 7 分以上。</li>', '<li>9 feedback surveys (1–10 scale): 8 rated likelihood to recommend 7 or higher; 6 rated satisfaction 7; 6 rated ease of learning 7 or higher.</li>'),
+    ('<li>學員對訪談技巧與 UX 知識給正面評價，也提到小天使引導與事先說明任務情境很重要。</li>', '<li>Participants responded positively to the interview techniques and UX knowledge, and highlighted the value of facilitator guidance and briefing the task context upfront.</li>'),
+    ('<li>有 1 人滿意度只給 2 分，可能是活動跟對方的期待不符，事前溝通活動內容是下次要補的地方。</li>', '<li>One participant rated satisfaction 2, likely due to a mismatch with expectations. Communicating the workshop content in advance is the next improvement.</li>'),
+    ('「需求是多變的，僅能透過一次一次的訪談，不斷的修正試錯，才能更接近使用者核心的需求。」', '“Needs keep changing. Only through interview after interview, revising and iterating, can we get closer to what users truly need.”'),
+    ('href="workshop.html" data-cs', 'href="workshop-en.html" data-cs'),
+    # ChatWave
+    ('alt="ChatWave 聊天整合軟體封面"', 'alt="ChatWave messaging integration app cover"'),
+    ('<h3>ChatWave 聊天整合軟體：連結萬縷私訊，整理你的思緒</h3>', '<h3>ChatWave: One Inbox for Scattered Messages</h3>'),
+    ('<li>以 Design Thinking 進行：56 份線上問卷、使用者訪談、人物誌與使用者旅程地圖。</li>', '<li>Followed a Design Thinking process: 56 online survey responses, user interviews, personas, and user journey maps.</li>'),
+    ('<li>問卷顯示 60.8% 的人一天會用到 2 個以上通訊軟體，66.1% 的人工作與私人訊息混在一起。</li>', '<li>The survey showed 60.8% use two or more messaging apps daily, and 66.1% have work and personal messages mixed together.</li>'),
+    ('<li>因此設計 3 項核心功能：整合不同通訊軟體、群組分類（Category）、聊天室分類與訊息標籤（Label、#Tag）。</li>', '<li>Designed 3 core features: unified messaging across apps, group categories, and chat labels with message tags (Label, #Tag).</li>'),
+    ('<li>用 4 個任務的操作腳本做易用性測試，整理出 UX Wording 不明確、互動方式隱晦、Icon 意義不明等回饋，並據此修正設計。</li>', '<li>Ran usability tests with a four-task script, uncovering unclear UX wording, hidden interactions, and ambiguous icons, and revised the design accordingly.</li>'),
+    ('<li>4 週內完成 Design System、UI kit 與 Prototype。</li>', '<li>Delivered a design system, UI kit, and prototype within 4 weeks.</li>'),
+    ('>完整專案 <span', '>Full Project <span'),
+    # Art Together
+    ('alt="藝起 Art Together 封面"', 'alt="Art Together cover"'),
+    ('<h3>藝起 Art Together：藝術品競價、展示以及資訊平台</h3>', '<h3>Art Together: An Art Auction, Exhibition & Information Platform</h3>'),
+    ('<li>從 0 架設前後台：前台以展示與拍賣藝術品為核心，後台負責訂單、文章審核與會員管理。</li>', '<li>Built the front end and back office from scratch: the front end centers on showcasing and auctioning artwork, while the back office handles orders, article review, and member management.</li>'),
+    ('<li>我負責首頁與藝論的切版和功能、UI 規範，以及文章資料庫串接。</li>', '<li>I owned the home page and the art-review section (layout and features), the UI guidelines, and the article database integration.</li>'),
+    ('<li>依 4 種核心使用者（看展、買家、賣家、管理員）訂出前後台架構，再用使用案例圖、ER Model 建立資料庫。</li>', '<li>Defined the site architecture around 4 core users (visitors, buyers, sellers, admins), then modeled the database with use-case diagrams and an ER model.</li>'),
+    ('<li>10 週內完成並上線前後台網站；前端用 Vue.js、GSAP、three.js、Sass，後端用 MySQL 與 PHP。</li>', '<li>Launched the front end and back office within 10 weeks, using Vue.js, GSAP, three.js, and Sass on the front end and MySQL with PHP on the back end.</li>'),
+    ('<li>用 Sass 定義共用變數，統一色彩、字體與 UI kit，減少 6 人團隊的溝通成本。</li>', '<li>Defined shared Sass variables to unify color, typography, and the UI kit, reducing communication overhead across the six-person team.</li>'),
+    # Web design
+    ('灰熊愛讀書「閱讀致富新機會」網頁：原版視覺', 'iRead “Read Your Way to Wealth” page: original visual'),
+    ('灰熊愛讀書「閱讀致富新機會」網頁：活動期間的聖誕改版視覺', 'iRead “Read Your Way to Wealth” page: Christmas campaign visual'),
+    ('aria-hidden="true">原版</span>', 'aria-hidden="true">Original</span>'),
+    ('aria-hidden="true">聖誕改版</span>', 'aria-hidden="true">Christmas</span>'),
+    ('aria-label="左右拖曳，比較原版與聖誕改版視覺"', 'aria-label="Drag to compare the original and Christmas visuals"'),
+    ('灰熊愛讀書：閱讀致富新機會', 'iRead: Read Your Way to Wealth'),
+    ('灰熊愛讀書 2025 大開學書展網頁', 'iRead 2025 Back-to-School Book Fair page'),
+    ('灰熊愛讀書：2025 大開學書展', 'iRead: 2025 Back-to-School Book Fair'),
+    ('閱讀大使選書計畫網頁', 'Reading Ambassador Book Picks page'),
+    ('閱讀大使選書計畫', 'Reading Ambassador Book Picks'),
+    ('文化部計次閱讀：旅讀者計畫網頁', 'Ministry of Culture Pay-per-Read: Reading Traveler page'),
+    ('文化部計次閱讀：旅讀者計畫', 'Ministry of Culture Pay-per-Read: Reading Traveler'),
+    ('學術電子書薦購專區網頁', 'Academic eBook Recommendation Hub page'),
+    ('學術電子書薦購專區', 'Academic eBook Recommendation Hub'),
+    ('知識嘉年華網頁', 'Knowledge Carnival page'),
+    ('知識嘉年華', 'Knowledge Carnival'),
+    ('Airiti DOI 產品說明頁', 'Airiti DOI Product Page'),
+    ('職人計畫網頁', 'Artisan Program page'),
+    ('職人計畫', 'Artisan Program'),
+    # Visual
+    ('aria-label="開啟 Banner 網站情境模擬"', 'aria-label="Open the banner website mockup"'),
+    ('alt="灰熊愛讀書行銷書展 Banner 集合"', 'alt="Collection of iRead campaign banners"'),
+    ('<h3>灰熊愛讀書：行銷書展 Banner 設計</h3>', '<h3>iRead: Campaign Banner Design</h3>'),
+    ('alt="簡報模版設計"', 'alt="Presentation template design"'),
+    ('<h3>簡報模版設計</h3>', '<h3>Presentation Template Design</h3>'),
+    ('alt="《生成式AI融入教育的理論、策略與研究設計》立體書封"', 'alt="3D mockup of the cover for Generative AI in Education: Theory, Strategy, and Research Design"'),
+    ('《生成式AI融入教育的理論、策略與研究設計》封面設計', 'Book Cover: Generative AI in Education: Theory, Strategy, and Research Design'),
+    ('alt="《動作分析》立體書封"', 'alt="3D mockup of the Movement Analysis book cover"'),
+    ('《動作分析》封面設計', 'Book Cover: Movement Analysis'),
+    # Camping
+    ('從一頂帳篷出發，把興趣<mark>經營成合作與社群</mark>', 'From a single tent, turning a hobby into <mark>brand partnerships and a community</mark>'),
+    ('alt="子哲日子 YouTube 頻道首頁"', 'alt="Tsuche Daily YouTube channel home page"'),
+    ('<h3>子哲日子：露營內容與團露企劃</h3>', '<h3>Tsuche Daily: Camping Content & Group Camping Events</h3>'),
+    ('<p>2023 年 11 月，抱著「試試看」的心態開始露營，原本只是想培養一個興趣。後來把每次出遊拍成影片，主動找品牌合作，也開始揪人一起團露。一個人的嗜好，就這樣慢慢變成要管時程、管對口、管人數的專案。</p>',
+     "<p>I started camping in November 2023 just to give it a try and pick up a new hobby. I began filming every trip, pitched brand partnerships on my own, and started organizing group camping trips. What began as a personal hobby gradually became a project with schedules, partner contacts, and headcounts to manage.</p>"),
+    ('<span>合作品牌</span>', '<span>Brand partners</span>'),
+    ('<span>次 10 人以上團露</span>', '<span>Group trips of 10+ people</span>'),
+    ('<span>人 單次團露最多</span>', '<span>Largest single trip</span>'),
+    ('<span>YouTube 訂閱者</span>', '<span>YouTube subscribers</span>'),
+    ('YouTube 數據每日自動更新，最後更新：', 'YouTube stats update daily. Last updated: '),
+    ('</span>，共 <span data-yt="videos">', '</span> · <span data-yt="videos">'),
+    ('</span> 支影片</p>', '</span> videos</p>'),
+    ('<li><h4>從興趣出發</h4><p>從零開始買裝備、找營地，把每次露營的過程拍成影片，在 YouTube 與 Instagram 上持續累積內容。</p></li>',
+     '<li><h4>Start from a passion</h4><p>Built up gear and found campsites from scratch, filming every trip and steadily growing content on YouTube and Instagram.</p></li>'),
+    ('<li><h4>找尋合作機會</h4><p>鎖定自己真的有興趣的品牌與產品，先想好它在露營或居家場景裡怎麼用得合理、怎麼佈置，再帶著提案去談。</p></li>',
+     '<li><h4>Pitch partnerships</h4><p>Targeted brands and products I genuinely care about, worked out how each would fit naturally into a camping or home setup, and approached them with a ready proposal.</p></li>'),
+    ('<li><h4>規劃團露</h4><p>從一個人出發到 6 次 10 人以上的團露，單次最多 20 人，要協調時間、人數與營地，讓大家都玩得順。</p></li>',
+     '<li><h4>Organize group trips</h4><p>Grew from solo trips to 6 group trips of 10+ people, with up to 20 on a single trip, coordinating dates, headcount, and campsites so everyone has a smooth experience.</p></li>'),
+    ('<h4>合作品牌</h4>', '<h4>Brand Partners</h4>'),
+    ('title="子哲日子 YouTube 最新影片"', 'title="Latest videos from Tsuche Daily on YouTube"'),
+    ('title="子哲日子 Instagram"', 'title="Tsuche Daily on Instagram"'),
+    ('>YouTube 頻道 <span', '>YouTube Channel <span'),
+    ('>嘖嘖募資專案 <span', '>zeczec Crowdfunding Campaign <span'),
+    # Experience
+    ('<h3>華藝數位股份有限公司</h3>', '<h3>Airiti Inc.</h3>'),
+    ('<p>致力於華文知識服務，提供期刊、論文、電子書與引用資料庫平台，如華藝線上圖書館與 iRead eBooks，推動華文知識數位化與國際交流。</p>', '<p>A Chinese-language knowledge services company offering journal, thesis, eBook, and citation database platforms such as Airiti Library and iRead eBooks, advancing the digitization and global exchange of Chinese-language knowledge.</p>'),
+    ('網頁設計師<span>Web Designer</span>', 'Web Designer'),
+    ('<li>協助完成超過 50 個校園線上書展的設計與切版</li>', '<li>Designed and built 50+ online campus book fairs</li>'),
+    ('<li>線上書展、行銷頁模板設計開發，並確保後續維護的易用性</li>', '<li>Designed and developed templates for online book fairs and marketing pages, keeping them easy to maintain</li>'),
+    ('<h5>產品 UI/UX 迭代改版</h5>', '<h5>Product UI/UX Iteration & Redesign</h5>'),
+    ('<li>灰熊電子書：電商平台購物流程 UI 優化</li>', '<li>iRead eBooks: optimized the UI of the e-commerce checkout flow</li>'),
+    ('<li>微信小程序 UI 設計、Design System 建立</li>', '<li>WeChat Mini Program UI design and design system</li>'),
+    ('<li>是科探索 UI 設計</li>', '<li>Ainosco Search UI design</li>'),
+    ('<li>書紐 eXross：UI 改版、Design System、Variable 建立</li>', '<li>eXross: UI redesign, design system, and variables</li>'),
+    ('<h5>灰熊電子書（電商）Banner、行銷網頁設計</h5>', '<h5>iRead eBooks (E-commerce): Banners & Marketing Pages</h5>'),
+    ('<li>20 檔以上的行銷 Banner 設計，包含站內與站外版面</li>', '<li>Designed banners for 20+ campaigns across on-site and off-site placements</li>'),
+    ('<li>行銷網站設計、切版、功能製作</li>', '<li>Designed, built, and implemented features for marketing websites</li>'),
+    ('<h3>才庫人力資源顧問股份有限公司</h3>', '<h3>360d</h3>'),
+    ('<p>專注於人力資源整合服務，提供獵才、派遣、職涯發展與企業培訓等方案，協助企業提升人才競爭力。</p>', '<p>An integrated HR services firm providing headhunting, staffing, career development, and corporate training to help companies strengthen their talent competitiveness.</p>'),
+    ('UI/UX 設計師<span>UI/UX Designer</span>', 'UI/UX Designer'),
+    ('<li>完成會員資料、履歷建置等功能 Wireframe</li>', '<li>Created wireframes for member profile and résumé-building features</li>'),
+    ('<li>與 RD 確認頁面資料正確性，確保後端資料庫建置完善</li>', '<li>Verified page data with engineers to ensure a sound back-end database</li>'),
+    ('<li>完成會員登入流程 Prototype</li>', '<li>Built the prototype for the member login flow</li>'),
+    ('<li>依 Bootstrap 架構提案平台 Design System，確保後續開發的一致性與維護性</li>', '<li>Proposed a Bootstrap-based design system for the platform to keep future development consistent and maintainable</li>'),
+    ('<h3>快點行銷有限公司</h3>', '<h3>Agility Creative Marketing</h3>'),
+    ('廣告優化師<span>Ads Optimizer</span>', 'Ads Optimizer'),
+    ('<li>投放蝦皮關鍵字與關聯廣告，商品 ROI 達 10% 以上</li>', '<li>Managed Shopee keyword and related-product ads, achieving 10%+ product ROI</li>'),
+    ('<li>改用圖表呈現客戶週報、月報，讓客戶更容易讀懂成長率與投報率</li>', '<li>Redesigned weekly and monthly client reports with charts, making growth and ROI easier to understand</li>'),
+    ('<h3>學歷與進修</h3>', '<h3>Education & Training</h3>'),
+    ('<h5>緯育 TibaMe｜商務AI應用開發人才養成班</h5>', '<h5>TibaMe | Business AI Application Development Program</h5>'),
+    ('<h5>緯育 TibaMe｜前端工程師專業技術養成班</h5>', '<h5>TibaMe | Front-End Engineering Professional Program</h5>'),
+    ('>結業證書 <span', '>Certificate <span'),
+    ('<h5>國立臺北教育大學｜社會與區域發展學系</h5>', '<h5>National Taipei University of Education | B.A., Social and Regional Development</h5>'),
+    # About
+    ('<p>我當了四年設計師，大部分時間在做「交付」這一段：拿到需求、做出畫面、交給工程師。</p>', '<p>I spent four years as a designer, mostly on the delivery side: taking requirements, designing screens, and handing them off to engineers.</p>'),
+    ('<p>AI 讓執行和撰寫都變快了，但有兩件事還是需要人：看見使用者真實的處境，以及為結果負責。我在醫療專案裡兩件事都碰到了。AI 把 DOI 設成必填時，是我從訪談知道醫師的筆記其實很雜；訪談中醫師也說過，出事時 AI 的結果不能拿來當依據。所以我想走到更前面，從定義問題開始，一路負責到產品有沒有真的解決問題。</p>',
+     "<p>AI has made execution and writing faster, but two things still need people: seeing users' real situations, and taking responsibility for outcomes. I ran into both in my healthcare project. When the AI made DOI a required field, my interviews had already shown me how messy physicians' notes really are, and physicians told me that when something goes wrong, AI output can't be used as justification. That's why I want to move upstream: starting from defining the problem and owning it all the way to whether the product actually solves it.</p>"),
+    ('<p>使用者訪談、問卷分析、Persona、需求規格、優先排序、專案時程、成功指標設計</p>', '<p>User interviews, survey analysis, personas, requirements specs, prioritization, project timelines, success metrics</p>'),
+    ('<p>Figma、Design System、Prototype、介面設計、視覺與影像</p>', '<p>Figma, design systems, prototyping, interface design, visual & video</p>'),
+    ('<p>HTML、CSS、JavaScript、FastAPI、Azure OpenAI、與 AI agent 協作開發</p>', '<p>HTML, CSS, JavaScript, FastAPI, Azure OpenAI, building with AI agents</p>'),
+    # Contact
+    ('rel="noopener">黃子哲 Huang Tsu-Che <span', 'rel="noopener">Tsu-Che Huang <span'),
+    ('<div><dt>CV</dt><dd>待補</dd></div>', '<div><dt>CV</dt><dd>Coming soon</dd></div>'),
+    # Dialogs & scripts
+    ('aria-label="關閉"', 'aria-label="Close"'),
+    ('載入中…', 'Loading…'),
+    ('title="Case Study 內容"', 'title="Case study content"'),
+    ('行銷書展 Banner：網站情境模擬', 'Campaign Banners: Website Mockup'),
+    ('點下方縮圖、左右箭頭或在 Banner 上滑動來換圖', 'Use the thumbnails, arrows, or swipe on the banner to switch images'),
+    ('aria-label="首頁輪播 Banner"', 'aria-label="Homepage banner carousel"'),
+    ('aria-label="上一張"', 'aria-label="Previous"'), ('aria-label="下一張"', 'aria-label="Next"'),
+    ('>暫停輪播</button>', '>Pause</button>'),
+    ("'暫停輪播' : '自動輪播'", "'Pause' : 'Autoplay'"),
+    ('aria-label="切換到：', 'aria-label="Show: '),
+
+]
+
+if __name__ == '__main__':
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    build('index.html', 'index-en.html', INDEX)
+    try:
+        from workshop_en import WORKSHOP
+        build('workshop.html', 'workshop-en.html', COMMON[:1] + [('<a class="lang-toggle" href="workshop-en.html" hreflang="en" lang="en" data-lang="en" aria-label="Switch to English">EN</a>', '<a class="lang-toggle" href="workshop.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh" aria-label="切換成中文">中</a>')] + COMMON[2:] + WORKSHOP)
+    except ImportError:
+        pass
