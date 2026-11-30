@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("tw")==="1")document.documentElement.classList.add("tw-pending")}catch(e){}</script>
 <script>try{if(localStorage.getItem("lang")==="en"&&!location.search.includes("lang=zh"))location.replace("index-en.html"+location.hash)}catch(e){}</script>
 <link rel="stylesheet" href="assets/css/main.css">
 <link rel="stylesheet" href="assets/css/effects.css">
@@ -432,8 +432,9 @@
     <div class="sec-title"><h2>關於我</h2><p>About</p></div>
     <div class="narrow">
       <div class="about">
-        <p>我當了四年設計師，大部分時間在做「交付」這一段：拿到需求、做出畫面、交給工程師。</p>
-        <p>AI 讓執行和撰寫都變快了，但有兩件事還是需要人：看見使用者真實的處境，以及為結果負責。我在醫療專案裡兩件事都碰到了。AI 把 DOI 設成必填時，是我從訪談知道醫師的筆記其實很雜；訪談中醫師也說過，出事時 AI 的結果不能拿來當依據。所以我想走到更前面，從定義問題開始，一路負責到產品有沒有真的解決問題。</p>
+        <p>我當了四年設計師，在華藝數位做過 50 多個線上書展、電商購物流程改版，也替書紐 eXross 建立 Design System。那段時間我大多在做「交付」：拿到需求、做出畫面、交給工程師。</p>
+        <p>今年我開始把自己往前推，從定義問題一路做到上線。新手家醫看診助手由我一個人完成：先訪談 3 位醫師、排定優先順序，再做出產品部署到 Azure，醫師試用後一週內迭代了兩版。Meowho喵戶則是我帶 6 人團隊，把領養主線串起來並正式上線，我自己負責 AI 語意搜尋。</p>
+        <p>這兩個專案讓我更確定：AI 讓執行和撰寫變快了，但有兩件事還是要人來做：看見使用者真實的處境，以及為結果負責。AI 把 DOI 設成必填時，是訪談讓我知道醫師的筆記其實很雜。醫師試用後沒有繼續使用，也提醒我「做出來」不等於「解決了問題」。所以我想成為 PM，一路負責到產品真的有用為止。</p>
       </div>
       <div class="skills">
         <div class="skill"><h4>Product</h4><p>使用者訪談、問卷分析、Persona、需求規格、優先排序、專案時程、成功指標設計</p></div>

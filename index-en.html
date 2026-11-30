@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("tw")==="1")document.documentElement.classList.add("tw-pending")}catch(e){}</script>
 <link rel="stylesheet" href="assets/css/main.css">
 <link rel="stylesheet" href="assets/css/effects.css">
 <script>document.documentElement.classList.add("js");</script>
@@ -431,8 +431,9 @@
     <div class="sec-title"><h2>About</h2><p>Who I Am</p></div>
     <div class="narrow">
       <div class="about">
-        <p>I spent four years as a designer, mostly on the delivery side: taking requirements, designing screens, and handing them off to engineers.</p>
-        <p>AI has made execution and writing faster, but two things still need people: seeing users' real situations, and taking responsibility for outcomes. I ran into both in my healthcare project. When the AI made DOI a required field, my interviews had already shown me how messy physicians' notes really are, and physicians told me that when something goes wrong, AI output can't be used as justification. That's why I want to move upstream: starting from defining the problem and owning it all the way to whether the product actually solves it.</p>
+        <p>I spent four years as a designer. At Airiti, I designed more than 50 online book fairs, redesigned an e-commerce checkout flow, and built the design system for eXross. Most of that work was about delivery: taking requirements, designing the screens, and handing them off to engineers.</p>
+        <p>This year I pushed myself further upstream, from defining the problem all the way to launch. I built the Family Medicine Assistant on my own: I interviewed three physicians, set priorities, built the product, and deployed it on Azure, shipping two iterations within a week of physician testing. For Meowho, I led a team of six to connect the core adoption flow and launch it, and I built the AI semantic search myself.</p>
+        <p>These two projects made one thing clearer: AI has made execution and writing faster, but two things still need people: seeing users' real situations, and taking responsibility for outcomes. When the AI made DOI a required field, it was my interviews that told me how messy physicians' notes really are. And when physicians stopped using the tool after the trial, it reminded me that shipping something is not the same as solving the problem. That's why I want to be a PM: to own the product until it actually works for the people it's built for.</p>
       </div>
       <div class="skills">
         <div class="skill"><h4>Product</h4><p>User interviews, survey analysis, personas, requirements specs, prioritization, project timelines, success metrics</p></div>

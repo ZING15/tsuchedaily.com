@@ -20,3 +20,10 @@
 .btn.solid:not([disabled]):hover, .btn.solid:not([disabled]):focus-visible { color: var(--ink); }
 .pill:hover, .pill:focus-visible { color: var(--ink); opacity: 1; box-shadow: inset 0 0 0 1.5px var(--ink); }
 @media (prefers-reduced-motion: reduce) { .btn::before, .pill::before { transition: none; } }
+
+/* 中英切換的打字機效果：切換後先藏住頁面，把文字拆好再逐字打出（1.5 秒後一定會顯示，避免程式出錯時頁面空白） */
+.tw-pending body { visibility: hidden; animation: tw-show 0s 1.5s forwards; }
+@keyframes tw-show { to { visibility: visible; } }
+.tw-c { opacity: 0; }
+.tw-c.on { opacity: 1; }
+.tw-c.cur { box-shadow: 2px 0 0 currentColor; }
