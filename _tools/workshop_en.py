@@ -3,6 +3,12 @@ def F(n, en): return (f'<figcaption>{n}</figcaption>', f'<figcaption>{en}</figca
 def A(n, en): return (f'alt="{n}"', f'alt="{en}"')
 WORKSHOP = [
     ('<script>try{if(localStorage.getItem("lang")==="en"&&!location.search.includes("lang=zh"))location.replace("workshop-en.html"+location.hash)}catch(e){}</script>\n', ''),
+    ('<meta property="og:site_name" content="黃子哲 Huang Tsu-Che">', '<meta property="og:site_name" content="Tsu-Che Huang">'),
+    ('<meta property="og:locale" content="zh_TW">\n<meta property="og:locale:alternate" content="en_US">', '<meta property="og:locale" content="en_US">\n<meta property="og:locale:alternate" content="zh_TW">'),
+    ('content="UX 顧客讀心術工作坊的設計與執行紀錄：從流程規劃、引導到成果整理。"', 'content="How I designed and ran the UX Mind-Reading Workshop: from session planning and facilitation to synthesizing the outcomes."'),
+    ('<meta property="og:title" content="UX 顧客讀心術 Case Study｜黃子哲">', '<meta property="og:title" content="UX Mind-Reading Workshop Case Study | Tsu-Che Huang">'),
+    ('href="https://tsuchedaily.com/workshop.html">', 'href="https://tsuchedaily.com/workshop-en.html">'),
+    ('content="https://tsuchedaily.com/workshop.html">', 'content="https://tsuchedaily.com/workshop-en.html">'),
     ('<title>UX 顧客讀心術 Case Study｜黃子哲</title>', '<title>UX Mind-Reading Workshop Case Study | Tsu-Che Huang</title>'),
     ('<a class="brand" href="index.html"', '<a class="brand" href="index-en.html"'),
     ('<a class="back" href="index.html#works">← 回到作品</a>', '<a class="back" href="index-en.html#works">← Back to Work</a>'),

@@ -29,12 +29,18 @@ COMMON = [
 INDEX = COMMON + [
     ('<footer>© 2026 黃子哲 Huang Tsu-Che. All rights reserved.</footer>', '<footer>© 2026 Tsu-Che Huang. All rights reserved.</footer>'),
     ('<script>try{if(localStorage.getItem("lang")==="en"&&!location.search.includes("lang=zh"))location.replace("index-en.html"+location.hash)}catch(e){}</script>\n', ''),
+    # Meta
+    ('<meta property="og:site_name" content="黃子哲 Huang Tsu-Che">', '<meta property="og:site_name" content="Tsu-Che Huang">'),
+    ('<meta property="og:locale" content="zh_TW">\n<meta property="og:locale:alternate" content="en_US">', '<meta property="og:locale" content="en_US">\n<meta property="og:locale:alternate" content="zh_TW">'),
+    ('content="黃子哲的產品經理作品集：從使用者沒說出口的問題出發，做出產品，再用回饋修正。4 年 UI/UX 與前端經驗，專注生成式 AI 應用。"', 'content="Product manager portfolio of Tsu-Che Huang: I start from the problems users don&#39;t say out loud, build the product, and refine it with their feedback. 4 years of UI/UX and front-end experience, focused on generative AI."'),
+    ('<meta property="og:title" content="黃子哲｜產品經理作品集">', '<meta property="og:title" content="Tsu-Che Huang | Product Manager Portfolio">'),
+    ('<link rel="canonical" href="https://tsuchedaily.com/">', '<link rel="canonical" href="https://tsuchedaily.com/index-en.html">'),
+    ('<meta property="og:url" content="https://tsuchedaily.com/">', '<meta property="og:url" content="https://tsuchedaily.com/index-en.html">'),
     ('<title>黃子哲 Huang Tsu-Che</title>', '<title>Tsu-Che Huang | Product Manager Portfolio</title>'),
     ('aria-label="主要導覽"', 'aria-label="Main navigation"'),
     ('aria-label="作品分類"', 'aria-label="Work categories"'),
     # Hero
     ('alt="黃子哲的大頭照"', 'alt="Portrait of Tsu-Che Huang"'),
-    ('Product Manager · 醫療軟體', 'Product Manager · Healthcare Software'),
     ('<h1>我從使用者沒說出口的問題出發，做出產品，再用他們的回饋修正。</h1>', "<h1>I start from the problems users don't say out loud, build the product, and refine it with their feedback.</h1>"),
     ('<li>4 年 UI/UX 與前端經驗</li>', '<li>4 years in UI/UX & front-end</li>'),
     ('<li>生成式 AI 與 LLM 應用</li>', '<li>Generative AI & LLM Integration</li>'),
@@ -225,7 +231,7 @@ INDEX = COMMON + [
     ('<h5>灰熊電子書（電商）Banner、行銷網頁設計</h5>', '<h5>iRead eBooks (E-commerce): Banners & Marketing Pages</h5>'),
     ('<li>20 檔以上的行銷 Banner 設計，包含站內與站外版面</li>', '<li>Designed banners for 20+ campaigns across on-site and off-site placements</li>'),
     ('<li>行銷網站設計、切版、功能製作</li>', '<li>Designed, built, and implemented features for marketing websites</li>'),
-    ('<h3>才庫人力資源顧問股份有限公司</h3>', '<h3>360d</h3>'),
+    ('<h3>才庫人力資源顧問股份有限公司</h3>', '<h3>TSAI KU HR MANAGEMENT CO., LTD</h3>'),
     ('<p>專注於人力資源整合服務，提供獵才、派遣、職涯發展與企業培訓等方案，協助企業提升人才競爭力。</p>', '<p>An integrated HR services firm providing headhunting, staffing, career development, and corporate training to help companies strengthen their talent competitiveness.</p>'),
     ('UI/UX 設計師<span>UI/UX Designer</span>', 'UI/UX Designer'),
     ('<li>完成會員資料、履歷建置等功能 Wireframe</li>', '<li>Created wireframes for member profile and résumé-building features</li>'),
