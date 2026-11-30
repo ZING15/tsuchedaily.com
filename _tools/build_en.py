@@ -32,11 +32,11 @@ INDEX = COMMON + [
     # Meta
     ('<meta property="og:site_name" content="黃子哲 Huang Tsu-Che">', '<meta property="og:site_name" content="Tsu-Che Huang">'),
     ('<meta property="og:locale" content="zh_TW">\n<meta property="og:locale:alternate" content="en_US">', '<meta property="og:locale" content="en_US">\n<meta property="og:locale:alternate" content="zh_TW">'),
-    ('content="黃子哲的產品經理作品集：從使用者沒說出口的問題出發，做出產品，再用回饋修正。4 年 UI/UX 與前端經驗，專注生成式 AI 應用。"', 'content="Product manager portfolio of Tsu-Che Huang: I start from the problems users don&#39;t say out loud, build the product, and refine it with their feedback. 4 years of UI/UX and front-end experience, focused on generative AI."'),
-    ('<meta property="og:title" content="黃子哲｜產品經理作品集">', '<meta property="og:title" content="Tsu-Che Huang | Product Manager Portfolio">'),
+    ('content="黃子哲的作品集：從使用者沒說出口的問題出發，做出產品，再用回饋修正。4 年 UI/UX 與前端經驗，專注生成式 AI 應用。"', 'content="Portfolio of Tsu-Che Huang: I start from the problems users don&#39;t say out loud, build the product, and refine it with their feedback. 4 years of UI/UX and front-end experience, focused on generative AI."'),
+    ('<meta property="og:title" content="黃子哲 Huang Tsu-Che - 作品集 Portfolio">', '<meta property="og:title" content="Tsu-Che Huang - Portfolio">'),
     ('<link rel="canonical" href="https://tsuchedaily.com/">', '<link rel="canonical" href="https://tsuchedaily.com/index-en.html">'),
     ('<meta property="og:url" content="https://tsuchedaily.com/">', '<meta property="og:url" content="https://tsuchedaily.com/index-en.html">'),
-    ('<title>黃子哲 Huang Tsu-Che</title>', '<title>Tsu-Che Huang | Product Manager Portfolio</title>'),
+    ('<title>黃子哲 Huang Tsu-Che - 作品集 Portfolio</title>', '<title>Tsu-Che Huang - Portfolio</title>'),
     ('aria-label="主要導覽"', 'aria-label="Main navigation"'),
     ('aria-label="作品分類"', 'aria-label="Work categories"'),
     # Hero
