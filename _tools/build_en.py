@@ -21,9 +21,8 @@ COMMON = [
      '<a class="lang-toggle" href="index.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh" aria-label="切換成中文">中</a>'),
     ('aria-label="切換深色／淺色模式"', 'aria-label="Toggle dark / light mode"'),
     ('aria-label="黃子哲 Huang Tsu-Che"', 'aria-label="Tsu-Che Huang"'),
-    # 英文版改用 Noto Sans；Noto Sans TC 留作中文字元的備援
+    # 英文版加載 Noto Sans（字型切換寫在 CSS 的 :root:lang(en)）
     ('family=Noto+Sans+TC:wght@400;500;700', 'family=Noto+Sans:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700'),
-    ('--sans: "Noto Sans TC",', '--sans: "Noto Sans", "Noto Sans TC",'),
 ]
 
 INDEX = COMMON + [
@@ -246,6 +245,9 @@ INDEX = COMMON + [
     ('<strong>緯育 TibaMe｜商務AI應用開發人才養成班</strong>', '<strong>TibaMe | Business AI Application Development Program</strong>'),
     ('<strong>緯育 TibaMe｜前端工程師專業技術養成班</strong>', '<strong>TibaMe | Front-End Engineering Professional Program</strong>'),
     ('>結業證書 <span', '>Certificate <span'),
+    ('>證書 <span', '>Certificate <span'),
+    ('data-title="經濟部 iPAS｜AI 應用規劃師（初級）證書"', 'data-title="iPAS AI Application Planner (Entry Level) Certificate"'),
+    ('>查看證書</a>', '>View Certificate</a>'),
     ('<strong>NVIDIA｜Building RAG Agents with LLMs</strong>', '<strong>NVIDIA | Building RAG Agents with LLMs</strong>'),
     ('<strong>經濟部 iPAS｜AI 應用規劃師（初級）</strong>', '<strong>iPAS, Ministry of Economic Affairs | AI Application Planner (Entry Level)</strong>'),
     ('<strong>國立臺北教育大學｜社會與區域發展學系</strong>', '<strong>National Taipei University of Education | B.A., Social and Regional Development</strong>'),
@@ -269,7 +271,6 @@ INDEX = COMMON + [
     ('aria-label="首頁輪播 Banner"', 'aria-label="Homepage banner carousel"'),
     ('aria-label="上一張"', 'aria-label="Previous"'), ('aria-label="下一張"', 'aria-label="Next"'),
     ('>暫停輪播</button>', '>Pause</button>'),
-    ("'暫停輪播' : '自動輪播'", "'Pause' : 'Autoplay'"),
     ('aria-label="切換到：', 'aria-label="Show: '),
 
 ]

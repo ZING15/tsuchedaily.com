@@ -1,0 +1,22 @@
+/* 動態效果：自訂游標（參考 Curzr 的 Arrow Pointer）與光暗模式的圓形過場 */
+
+/* 自訂游標：只在有滑鼠的裝置啟用，隱藏系統游標 */
+.has-cz, .has-cz * { cursor: none !important; }
+.cz-arrow { position: fixed; inset: 0 auto auto -10px; margin: 0; padding: 0; border: 0; background: none; overflow: visible; z-index: 2147483647; width: 20px; height: 20px; pointer-events: none; user-select: none; opacity: 0; transform-origin: 50% 0; transition: opacity .25s, transform .1s; will-change: transform; }
+.cz-arrow.on { opacity: 1; }
+.cz-arrow svg { display: block; width: 100%; height: 100%; transition: transform .2s; transform-origin: 50% 0; }
+.cz-arrow.press svg { transform: scale(.8); }
+
+/* 光暗模式切換：新畫面從右上角的切換鈕以圓形展開到左下 */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { z-index: 2; }
+
+/* 按鈕 Hover：反色從左側掃入、移出時往右退（停用中與「尚未上線」的按鈕除外） */
+.btn:not([disabled]):not(.todo), .pill { position: relative; overflow: hidden; isolation: isolate; transition: color .35s, box-shadow .35s; }
+.btn:not([disabled]):not(.todo)::before, .pill::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--ink); transform: scaleX(0); transform-origin: right; transition: transform .45s cubic-bezier(.7, 0, .2, 1); }
+.btn.solid:not([disabled])::before, .pill::before { background: var(--bg); }
+.btn:not([disabled]):not(.todo):hover::before, .btn:not([disabled]):not(.todo):focus-visible::before, .pill:hover::before, .pill:focus-visible::before { transform: scaleX(1); transform-origin: left; }
+.btn:not(.solid):not([disabled]):not(.todo):hover, .btn:not(.solid):not([disabled]):not(.todo):focus-visible { color: var(--bg); }
+.btn.solid:not([disabled]):hover, .btn.solid:not([disabled]):focus-visible { color: var(--ink); }
+.pill:hover, .pill:focus-visible { color: var(--ink); opacity: 1; box-shadow: inset 0 0 0 1.5px var(--ink); }
+@media (prefers-reduced-motion: reduce) { .btn::before, .pill::before { transition: none; } }
