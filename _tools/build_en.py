@@ -46,6 +46,11 @@ INDEX = COMMON + [
     ('<li>需求訪談與跨領域轉譯</li>', '<li>Stakeholder Interviews & Communication</li>'),
     ('<li>POC 概念驗證與可行性評估</li>', '<li>Proof of Concept & Feasibility Analysis</li>'),
     ('href="assets/黃子哲_CV.pdf" target="_blank" rel="noopener" download>', 'href="assets/Jerry Huang_CV.pdf" target="_blank" rel="noopener" download>'),
+    # Reviews
+    ('<h2>推薦評價</h2><p>Testimonials</p>', '<h2>Testimonials</h2><p>What People Say</p>'),
+    ('aria-label="推薦評價輪播"', 'aria-label="Testimonials carousel"'),
+    ('aria-label="上一則"', 'aria-label="Previous testimonial"'),
+    ('aria-label="下一則"', 'aria-label="Next testimonial"'),
     # Header nav
     ('<a href="#works">專案經驗</a>', '<a href="#works">Showcase</a>'),
     ('<a href="#experience">工作經歷</a>', '<a href="#experience">Experience</a>'),

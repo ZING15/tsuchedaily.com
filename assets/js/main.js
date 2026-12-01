@@ -136,3 +136,43 @@ fetch('assets/yt-stats.json', { cache: 'no-cache' }).then(function (r) { return 
   track.addEventListener('scroll', sync, { passive: true });
   addEventListener('resize', sync); sync();
 })();
+
+/* 推薦評價輪播：無限循環，每 5 秒往下一則；滑鼠移上去、鍵盤聚焦或不在畫面內時暫停 */
+(function () {
+  var box = document.querySelector('.rv');
+  if (!box || box.closest('[hidden]')) return;   // 區塊隱藏中（推薦內容待補）就不啟動
+  var track = box.querySelector('.rv-track'), real = Array.prototype.slice.call(track.children), n = real.length;
+  var dots = box.querySelector('.rv-dots'), en = document.documentElement.lang === 'en';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var paused = false, visible = false, settle = null;
+  if (!n) return;
+  // 前後各複製一組卡片（不給輔助科技讀取），捲到複製組時再無縫跳回真正那一組
+  function clones() { var f = document.createDocumentFragment(); real.forEach(function (c) { var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.inert = true; f.appendChild(k); }); return f; }
+  if (n > 1) { track.insertBefore(clones(), track.firstChild); track.appendChild(clones()); }
+  var all = track.children;
+  function step() { return all.length > 1 ? all[1].offsetLeft - all[0].offsetLeft : 1; }
+  function pos() { return Math.round(track.scrollLeft / step()); }             // 目前在第幾張（含複製）
+  function jump(i) { track.style.scrollBehavior = 'auto'; track.scrollLeft = i * step(); track.style.scrollBehavior = ''; }
+  function go(i) { track.scrollTo({ left: i * step() }); }
+  function next(d) { recenter(); go(pos() + d); }   // 先確定在真正那一組，再往前或往後一則
+  function recenter() { if (n < 2) return; var i = pos(); if (i < n) jump(i + n); else if (i >= 2 * n) jump(i - n); sync(); }
+  function sync() { var cur = ((pos() % n) + n) % n; Array.prototype.forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === cur ? 'true' : 'false'); }); }
+  for (var i = 0; i < n; i++) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', (en ? 'Go to testimonial ' : '前往第 ') + (i + 1) + (en ? '' : ' 則'));
+    b.addEventListener('click', function (k) { return function () { go((n > 1 ? n : 0) + k); }; }(i));
+    dots.appendChild(b);
+  }
+  box.querySelectorAll('.rv-arrow').forEach(function (b) { b.addEventListener('click', function () { next(+b.dataset.dir); }); });
+  // 捲動停下來後才跳回真正那一組；支援 scrollend 的瀏覽器用它，其他用延遲判斷
+  if ('onscrollend' in window) { track.addEventListener('scroll', sync, { passive: true }); track.addEventListener('scrollend', recenter); }
+  else track.addEventListener('scroll', function () { sync(); clearTimeout(settle); settle = setTimeout(recenter, 150); }, { passive: true });
+  box.addEventListener('mouseenter', function () { paused = true; });
+  box.addEventListener('mouseleave', function () { paused = false; });
+  box.addEventListener('focusin', function () { paused = true; });
+  box.addEventListener('focusout', function () { paused = false; });
+  new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: .4 }).observe(box);
+  addEventListener('resize', function () { jump(n > 1 ? n + (((pos() % n) + n) % n) : 0); });
+  jump(n > 1 ? n : 0); sync();
+  if (!reduce && n > 1) setInterval(function () { if (!paused && visible) next(1); }, 5000);
+})();

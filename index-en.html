@@ -37,8 +37,8 @@
     <div class="top-right">
       <nav class="main" aria-label="Main navigation">
         <a href="#works">Showcase</a>
-        <a href="#experience">Experience</a>
         <a href="#about">About</a>
+        <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
       </nav>
       <a class="lang-toggle" href="index.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh" aria-label="切換成中文">中</a>
@@ -359,6 +359,49 @@
 
   </section>
 
+  <!-- Reviews：自動輪播的推薦評價 -->
+  <section class="block alt" id="reviews" hidden>
+    <div class="sec-title"><h2>Testimonials</h2><p>What People Say</p></div>
+    <div class="rv" aria-roledescription="carousel" aria-label="Testimonials carousel">
+      <ul class="rv-track">
+        <li class="rv-card">
+          <svg class="rv-quote" viewBox="0 0 64 48" aria-hidden="true"><path d="M14 48C6 48 0 41.5 0 32.5 0 15 11.5 3 28 0l2 6.5C20 9.5 14.5 16 13.5 23.5c1-.3 2-.5 3.2-.5C23.6 23 29 28.4 29 35.5S23 48 14 48Zm34 0c-8 0-14-6.5-14-15.5C34 15 45.5 3 62 0l2 6.5C54 9.5 48.5 16 47.5 23.5c1-.3 2-.5 3.2-.5C57.6 23 63 28.4 63 35.5S57 48 48 48Z"/></svg>
+          <blockquote>（推薦內容待補：請提供推薦人的評論文字。）</blockquote>
+          <div class="rv-foot"><div class="rv-who"><strong>推薦人 A</strong><span>職稱｜公司（待補）</span></div><div class="rv-avatar"><span aria-hidden="true">A</span></div></div>
+        </li>
+        <li class="rv-card">
+          <svg class="rv-quote" viewBox="0 0 64 48" aria-hidden="true"><path d="M14 48C6 48 0 41.5 0 32.5 0 15 11.5 3 28 0l2 6.5C20 9.5 14.5 16 13.5 23.5c1-.3 2-.5 3.2-.5C23.6 23 29 28.4 29 35.5S23 48 14 48Zm34 0c-8 0-14-6.5-14-15.5C34 15 45.5 3 62 0l2 6.5C54 9.5 48.5 16 47.5 23.5c1-.3 2-.5 3.2-.5C57.6 23 63 28.4 63 35.5S57 48 48 48Z"/></svg>
+          <blockquote>（推薦內容待補：請提供推薦人的評論文字。）</blockquote>
+          <div class="rv-foot"><div class="rv-who"><strong>推薦人 B</strong><span>職稱｜公司（待補）</span></div><div class="rv-avatar"><span aria-hidden="true">B</span></div></div>
+        </li>
+        <li class="rv-card">
+          <svg class="rv-quote" viewBox="0 0 64 48" aria-hidden="true"><path d="M14 48C6 48 0 41.5 0 32.5 0 15 11.5 3 28 0l2 6.5C20 9.5 14.5 16 13.5 23.5c1-.3 2-.5 3.2-.5C23.6 23 29 28.4 29 35.5S23 48 14 48Zm34 0c-8 0-14-6.5-14-15.5C34 15 45.5 3 62 0l2 6.5C54 9.5 48.5 16 47.5 23.5c1-.3 2-.5 3.2-.5C57.6 23 63 28.4 63 35.5S57 48 48 48Z"/></svg>
+          <blockquote>（推薦內容待補：請提供推薦人的評論文字。）</blockquote>
+          <div class="rv-foot"><div class="rv-who"><strong>推薦人 C</strong><span>職稱｜公司（待補）</span></div><div class="rv-avatar"><span aria-hidden="true">C</span></div></div>
+        </li>
+      </ul>
+      <div class="rv-ctrl"><button class="rv-arrow" type="button" data-dir="-1" aria-label="Previous testimonial">‹</button><div class="rv-dots"></div><button class="rv-arrow" type="button" data-dir="1" aria-label="Next testimonial">›</button></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="block" id="about">
+    <div class="sec-title"><h2>About</h2><p>Who I Am</p></div>
+    <div class="narrow">
+      <div class="about">
+        <p>I spent four years as a designer. At Airiti, I designed more than 50 online book fairs, redesigned an e-commerce checkout flow, and built the design system for eXross. Most of that work was about delivery: taking requirements, designing the screens, and handing them off to engineers.</p>
+        <p>This year I pushed myself further upstream, from defining the problem all the way to launch. I built the Family Medicine Assistant on my own: I interviewed three physicians, set priorities, built the product, and deployed it on Azure, shipping two iterations within a week of physician testing. For Meowho, I led a team of six to connect the core adoption flow and launch it, and I built the AI semantic search myself.</p>
+        <p>These two projects made one thing clearer: AI has made execution and writing faster, but two things still need people: seeing users' real situations, and taking responsibility for outcomes. When the AI made DOI a required field, it was my interviews that told me how messy physicians' notes really are. And when physicians stopped using the tool after the trial, it reminded me that shipping something is not the same as solving the problem. That's why I want to be a PM: to own the product until it actually works for the people it's built for.</p>
+      </div>
+      <div class="skills">
+        <div class="skill"><h4>Product</h4><p>User interviews, survey analysis, personas, requirements specs, prioritization, project timelines, success metrics</p></div>
+        <div class="skill"><h4>Design</h4><p>Figma, design systems, prototyping, interface design, visual & video</p></div>
+        <div class="skill"><h4>Build</h4><p>HTML, CSS, JavaScript, Python, FastAPI, Docker, Supabase, Azure, Vercel</p></div>
+        <div class="skill"><h4>AI</h4><p>LangChain, RAG, AI agents, MCP, Gemini / Azure OpenAI, Azure AI Speech & Language, Claude Code, spec-driven development</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- Experience -->
   <section class="block" id="experience">
     <div class="sec-title"><h2>Work Experience</h2><p>Career</p></div>
@@ -422,24 +465,6 @@
             <li><strong>iPAS, Ministry of Economic Affairs | AI Application Planner (Entry Level)</strong><span>2026/09</span><a class="btn sm" href="assets/cert-ipas-ai-planner.pdf#navpanes=0&amp;view=FitH" data-cs data-title="iPAS AI Application Planner (Entry Level) Certificate" aria-haspopup="dialog">View Certificate</a></li>
           </ul>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- About -->
-  <section class="block" id="about">
-    <div class="sec-title"><h2>About</h2><p>Who I Am</p></div>
-    <div class="narrow">
-      <div class="about">
-        <p>I spent four years as a designer. At Airiti, I designed more than 50 online book fairs, redesigned an e-commerce checkout flow, and built the design system for eXross. Most of that work was about delivery: taking requirements, designing the screens, and handing them off to engineers.</p>
-        <p>This year I pushed myself further upstream, from defining the problem all the way to launch. I built the Family Medicine Assistant on my own: I interviewed three physicians, set priorities, built the product, and deployed it on Azure, shipping two iterations within a week of physician testing. For Meowho, I led a team of six to connect the core adoption flow and launch it, and I built the AI semantic search myself.</p>
-        <p>These two projects made one thing clearer: AI has made execution and writing faster, but two things still need people: seeing users' real situations, and taking responsibility for outcomes. When the AI made DOI a required field, it was my interviews that told me how messy physicians' notes really are. And when physicians stopped using the tool after the trial, it reminded me that shipping something is not the same as solving the problem. That's why I want to be a PM: to own the product until it actually works for the people it's built for.</p>
-      </div>
-      <div class="skills">
-        <div class="skill"><h4>Product</h4><p>User interviews, survey analysis, personas, requirements specs, prioritization, project timelines, success metrics</p></div>
-        <div class="skill"><h4>Design</h4><p>Figma, design systems, prototyping, interface design, visual & video</p></div>
-        <div class="skill"><h4>Build</h4><p>HTML, CSS, JavaScript, Python, FastAPI, Docker, Supabase, Azure, Vercel</p></div>
-        <div class="skill"><h4>AI</h4><p>LangChain, RAG, AI agents, MCP, Gemini / Azure OpenAI, Azure AI Speech & Language, Claude Code, spec-driven development</p></div>
       </div>
     </div>
   </section>

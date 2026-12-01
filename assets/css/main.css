@@ -359,3 +359,31 @@ html.cs-open { overflow: hidden; }
 
 /* 英文版改用 Noto Sans；Noto Sans TC 留作中文字元的備援 */
 :root:lang(en) { --sans: "Noto Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+
+/* Reviews：推薦評價輪播，版面參考引言卡（大引號、細字評論、圓形頭像），配色沿用網站黑白、圓角同專案卡片 */
+.rv { max-width: 768px; margin: 0 auto; }
+.rv { --g: max(20px, calc(50vw - 384px)); }
+.rv-track { list-style: none; margin: -8px calc(50% - 50vw) -24px; padding: 8px var(--g) 24px; scroll-padding-inline: var(--g); display: grid; grid-auto-flow: column; grid-auto-columns: min(374px, calc(100vw - 40px)); gap: 19px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none;
+  /* 整條延伸到視窗兩側，內容欄以外的卡片往左右漸淡 */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--g), #000 calc(100% - var(--g)), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 var(--g), #000 calc(100% - var(--g)), transparent 100%); }
+.rv-track::-webkit-scrollbar { display: none; }
+.rv-card { scroll-snap-align: start; display: flex; flex-direction: column; min-height: 336px; padding: 32px 32px 26px; background: var(--surface); color: var(--ink); border-radius: 28px; box-shadow: 0 10px 30px rgb(0 0 0 / .08); }
+.rv-quote { width: 51px; height: 38px; fill: var(--ink); flex: none; }
+.rv-card blockquote { margin: 26px 0 32px; font-size: clamp(15px, 1.6vw, 18px); font-weight: 300; line-height: 1.55; letter-spacing: -.005em; }
+.rv-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 19px; border-top: 1px solid var(--rule); }
+.rv-who strong, .rv-who span { display: block; font-size: 14px; font-weight: 700; line-height: 1.4; }
+.rv-who span { font-weight: 500; color: var(--muted); }
+.rv-avatar { flex: none; width: 70px; height: 70px; border-radius: 50%; background: var(--chip); overflow: hidden; display: grid; place-items: center; }
+.rv-avatar img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
+.rv-avatar span { font-size: 26px; font-weight: 700; }
+.rv-ctrl { display: flex; justify-content: center; align-items: center; gap: 13px; margin-top: 19px; }
+.rv-arrow { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--rule); background: var(--surface); color: var(--ink); font-size: 18px; line-height: 1; cursor: pointer; }
+.rv-arrow:hover { border-color: var(--ink); }
+.rv-dots { display: flex; gap: 6px; }
+.rv-dots button { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 999px; background: var(--rule); cursor: pointer; transition: width .3s, background-color .3s; }
+.rv-dots button[aria-current="true"] { width: 19px; background: var(--ink); }
+/* 跳色區塊：底色延伸到整個視窗寬 */
+body { overflow-x: clip; }
+section.block.alt { position: relative; isolation: isolate; border-top: 0; }
+section.block.alt::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: var(--chip); }
+section.block.alt:not([hidden]) + section.block { border-top: 0; }

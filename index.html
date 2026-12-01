@@ -38,8 +38,8 @@
     <div class="top-right">
       <nav class="main" aria-label="主要導覽">
         <a href="#works">專案經驗</a>
-        <a href="#experience">工作經歷</a>
         <a href="#about">關於我</a>
+        <a href="#experience">工作經歷</a>
         <a href="#contact">聯絡我</a>
       </nav>
       <a class="lang-toggle" href="index-en.html" hreflang="en" lang="en" data-lang="en" aria-label="Switch to English">EN</a>
@@ -360,6 +360,49 @@
 
   </section>
 
+  <!-- Reviews：自動輪播的推薦評價 -->
+  <section class="block alt" id="reviews" hidden>
+    <div class="sec-title"><h2>推薦評價</h2><p>Testimonials</p></div>
+    <div class="rv" aria-roledescription="carousel" aria-label="推薦評價輪播">
+      <ul class="rv-track">
+        <li class="rv-card">
+          <svg class="rv-quote" viewBox="0 0 64 48" aria-hidden="true"><path d="M14 48C6 48 0 41.5 0 32.5 0 15 11.5 3 28 0l2 6.5C20 9.5 14.5 16 13.5 23.5c1-.3 2-.5 3.2-.5C23.6 23 29 28.4 29 35.5S23 48 14 48Zm34 0c-8 0-14-6.5-14-15.5C34 15 45.5 3 62 0l2 6.5C54 9.5 48.5 16 47.5 23.5c1-.3 2-.5 3.2-.5C57.6 23 63 28.4 63 35.5S57 48 48 48Z"/></svg>
+          <blockquote>（推薦內容待補：請提供推薦人的評論文字。）</blockquote>
+          <div class="rv-foot"><div class="rv-who"><strong>推薦人 A</strong><span>職稱｜公司（待補）</span></div><div class="rv-avatar"><span aria-hidden="true">A</span></div></div>
+        </li>
+        <li class="rv-card">
+          <svg class="rv-quote" viewBox="0 0 64 48" aria-hidden="true"><path d="M14 48C6 48 0 41.5 0 32.5 0 15 11.5 3 28 0l2 6.5C20 9.5 14.5 16 13.5 23.5c1-.3 2-.5 3.2-.5C23.6 23 29 28.4 29 35.5S23 48 14 48Zm34 0c-8 0-14-6.5-14-15.5C34 15 45.5 3 62 0l2 6.5C54 9.5 48.5 16 47.5 23.5c1-.3 2-.5 3.2-.5C57.6 23 63 28.4 63 35.5S57 48 48 48Z"/></svg>
+          <blockquote>（推薦內容待補：請提供推薦人的評論文字。）</blockquote>
+          <div class="rv-foot"><div class="rv-who"><strong>推薦人 B</strong><span>職稱｜公司（待補）</span></div><div class="rv-avatar"><span aria-hidden="true">B</span></div></div>
+        </li>
+        <li class="rv-card">
+          <svg class="rv-quote" viewBox="0 0 64 48" aria-hidden="true"><path d="M14 48C6 48 0 41.5 0 32.5 0 15 11.5 3 28 0l2 6.5C20 9.5 14.5 16 13.5 23.5c1-.3 2-.5 3.2-.5C23.6 23 29 28.4 29 35.5S23 48 14 48Zm34 0c-8 0-14-6.5-14-15.5C34 15 45.5 3 62 0l2 6.5C54 9.5 48.5 16 47.5 23.5c1-.3 2-.5 3.2-.5C57.6 23 63 28.4 63 35.5S57 48 48 48Z"/></svg>
+          <blockquote>（推薦內容待補：請提供推薦人的評論文字。）</blockquote>
+          <div class="rv-foot"><div class="rv-who"><strong>推薦人 C</strong><span>職稱｜公司（待補）</span></div><div class="rv-avatar"><span aria-hidden="true">C</span></div></div>
+        </li>
+      </ul>
+      <div class="rv-ctrl"><button class="rv-arrow" type="button" data-dir="-1" aria-label="上一則">‹</button><div class="rv-dots"></div><button class="rv-arrow" type="button" data-dir="1" aria-label="下一則">›</button></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="block" id="about">
+    <div class="sec-title"><h2>關於我</h2><p>About</p></div>
+    <div class="narrow">
+      <div class="about">
+        <p>我當了四年設計師，在華藝數位做過 50 多個線上書展、電商購物流程改版，也替書紐 eXross 建立 Design System。那段時間我大多在做「交付」：拿到需求、做出畫面、交給工程師。</p>
+        <p>今年我開始把自己往前推，從定義問題一路做到上線。新手家醫看診助手由我一個人完成：先訪談 3 位醫師、排定優先順序，再做出產品部署到 Azure，醫師試用後一週內迭代了兩版。Meowho喵戶則是我帶 6 人團隊，把領養主線串起來並正式上線，我自己負責 AI 語意搜尋。</p>
+        <p>這兩個專案讓我更確定：AI 讓執行和撰寫變快了，但有兩件事還是要人來做：看見使用者真實的處境，以及為結果負責。AI 把 DOI 設成必填時，是訪談讓我知道醫師的筆記其實很雜。醫師試用後沒有繼續使用，也提醒我「做出來」不等於「解決了問題」。所以我想成為 PM，一路負責到產品真的有用為止。</p>
+      </div>
+      <div class="skills">
+        <div class="skill"><h4>Product</h4><p>使用者訪談、問卷分析、Persona、需求規格、優先排序、專案時程、成功指標設計</p></div>
+        <div class="skill"><h4>Design</h4><p>Figma、Design System、Prototype、介面設計、視覺與影像</p></div>
+        <div class="skill"><h4>Build</h4><p>HTML、CSS、JavaScript、Python、FastAPI、Docker、Supabase、Azure、Vercel</p></div>
+        <div class="skill"><h4>AI</h4><p>LangChain、RAG、AI Agent、MCP、Gemini／Azure OpenAI、Azure AI 語音與 NLP、Claude Code、Spec-Driven Development</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- Experience -->
   <section class="block" id="experience">
     <div class="sec-title"><h2>工作經歷</h2><p>Work Experience</p></div>
@@ -423,24 +466,6 @@
             <li><strong>經濟部 iPAS｜AI 應用規劃師（初級）</strong><span>2026/09</span><a class="btn sm" href="assets/cert-ipas-ai-planner.pdf#navpanes=0&amp;view=FitH" data-cs data-title="經濟部 iPAS｜AI 應用規劃師（初級）證書" aria-haspopup="dialog">查看證書</a></li>
           </ul>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- About -->
-  <section class="block" id="about">
-    <div class="sec-title"><h2>關於我</h2><p>About</p></div>
-    <div class="narrow">
-      <div class="about">
-        <p>我當了四年設計師，在華藝數位做過 50 多個線上書展、電商購物流程改版，也替書紐 eXross 建立 Design System。那段時間我大多在做「交付」：拿到需求、做出畫面、交給工程師。</p>
-        <p>今年我開始把自己往前推，從定義問題一路做到上線。新手家醫看診助手由我一個人完成：先訪談 3 位醫師、排定優先順序，再做出產品部署到 Azure，醫師試用後一週內迭代了兩版。Meowho喵戶則是我帶 6 人團隊，把領養主線串起來並正式上線，我自己負責 AI 語意搜尋。</p>
-        <p>這兩個專案讓我更確定：AI 讓執行和撰寫變快了，但有兩件事還是要人來做：看見使用者真實的處境，以及為結果負責。AI 把 DOI 設成必填時，是訪談讓我知道醫師的筆記其實很雜。醫師試用後沒有繼續使用，也提醒我「做出來」不等於「解決了問題」。所以我想成為 PM，一路負責到產品真的有用為止。</p>
-      </div>
-      <div class="skills">
-        <div class="skill"><h4>Product</h4><p>使用者訪談、問卷分析、Persona、需求規格、優先排序、專案時程、成功指標設計</p></div>
-        <div class="skill"><h4>Design</h4><p>Figma、Design System、Prototype、介面設計、視覺與影像</p></div>
-        <div class="skill"><h4>Build</h4><p>HTML、CSS、JavaScript、Python、FastAPI、Docker、Supabase、Azure、Vercel</p></div>
-        <div class="skill"><h4>AI</h4><p>LangChain、RAG、AI Agent、MCP、Gemini／Azure OpenAI、Azure AI 語音與 NLP、Claude Code、Spec-Driven Development</p></div>
       </div>
     </div>
   </section>
